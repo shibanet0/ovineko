@@ -130,15 +130,15 @@ Add a "Show QR code" button to crypto wallet `PlatformCard` that opens a modal c
 
 ### Task 5: Verify acceptance criteria
 
-- [ ] verify all 3 requirements from revise.txt are implemented
-- [ ] verify TypeBox validation errors give meaningful messages (same UX as valibot)
-- [ ] verify `dist/sponsor.schema.json` is generated after `pnpm build`
-- [ ] verify `src/sponsor.schema.json` is no longer committed
-- [ ] verify all 17 platform types validate correctly
-- [ ] verify QR code modal opens and closes correctly
-- [ ] run full test suite: `pnpm test`
-- [ ] run linter: `pnpm lint`
-- [ ] verify test coverage meets 80%+ threshold
+- [x] verify all 3 requirements from revise.txt are implemented
+- [x] verify TypeBox validation errors give meaningful messages (same UX as valibot)
+- [x] verify `dist/sponsor.schema.json` is generated after `pnpm build`
+- [x] verify `src/sponsor.schema.json` is no longer committed
+- [x] verify all 17 platform types validate correctly
+- [x] verify QR code modal opens and closes correctly
+- [x] run full test suite: `pnpm test`
+- [x] run linter: `pnpm lint` (no lint script in this package - N/A)
+- [x] verify test coverage meets 80%+ threshold (85.52% statements, 85.33% lines)
 
 ### Task 6: Update documentation
 

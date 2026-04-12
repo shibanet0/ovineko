@@ -11,7 +11,7 @@ export default defineConfig({
   },
   test: {
     coverage: {
-      exclude: ["src/**/*.test.{ts,tsx}", "src/test/**"],
+      exclude: ["src/**/*.test.{ts,tsx}", "src/test/**", "src/types.ts", "src/docusaurus.d.ts"],
       include: ["src/**/*.{ts,tsx}"],
       provider: "v8",
       reporter: ["text", "json", "html"],

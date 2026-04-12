@@ -60,9 +60,9 @@ importers:
       "@docusaurus/core":
         specifier: ^3
         version: 3.10.0(@docusaurus/faster@3.10.0(@docusaurus/types@3.10.0(@swc/core@1.15.24)(react-dom@19.0.4(react@19.0.4))(react@19.0.4)))(@mdx-js/react@3.1.1(@types/react@19.2.10)(react@19.0.4))(@rspack/core@1.7.11)(@swc/core@1.15.24)(lightningcss@1.31.1)(react-dom@19.0.4(react@19.0.4))(react@19.0.4)(typescript@6.0.2)
-      valibot:
-        specifier: "1"
-        version: 1.2.0(typescript@6.0.2)
+      "@sinclair/typebox":
+        specifier: 0.34.49
+        version: 0.34.49
     devDependencies:
       "@docusaurus/types":
         specifier: 3.10.0
@@ -3930,6 +3930,12 @@ packages:
     resolution:
       {
         integrity: sha512-MTBk/3jGLNB2tVxv6uLlFh1iu64iYOQ2PbdOSK3NW8JZsmlaOh2q6sdtKowBhfw8QFLmYNzTW4/oK4uATIi6ZA==,
+      }
+
+  "@sinclair/typebox@0.34.49":
+    resolution:
+      {
+        integrity: sha512-brySQQs7Jtn0joV8Xh9ZV/hZb9Ozb0pmazDIASBkYKCjXrXU3mpcFahmK/z4YDhGkQvP9mWJbVyahdtU5wQA+A==,
       }
 
   "@sindresorhus/is@4.6.0":
@@ -16140,6 +16146,8 @@ snapshots:
   "@sideway/pinpoint@2.0.0": {}
 
   "@sinclair/typebox@0.27.10": {}
+
+  "@sinclair/typebox@0.34.49": {}
 
   "@sindresorhus/is@4.6.0": {}
 

@@ -1,4 +1,4 @@
-import * as v from "valibot";
+import { Value } from "@sinclair/typebox/value";
 import { describe, expect, it } from "vitest";
 
 import { sponsorConfigSchema } from "./schema.js";
@@ -29,8 +29,7 @@ describe("sponsorConfigSchema", () => {
       version: "1",
     };
 
-    const result = v.safeParse(sponsorConfigSchema, config);
-    expect(result.success).toBe(true);
+    expect(Value.Check(sponsorConfigSchema, config)).toBe(true);
   });
 
   it("accepts a minimal valid config", () => {
@@ -39,8 +38,7 @@ describe("sponsorConfigSchema", () => {
       version: "1",
     };
 
-    const result = v.safeParse(sponsorConfigSchema, config);
-    expect(result.success).toBe(true);
+    expect(Value.Check(sponsorConfigSchema, config)).toBe(true);
   });
 
   it("accepts config with $schema field", () => {
@@ -50,8 +48,7 @@ describe("sponsorConfigSchema", () => {
       version: "1",
     };
 
-    const result = v.safeParse(sponsorConfigSchema, config);
-    expect(result.success).toBe(true);
+    expect(Value.Check(sponsorConfigSchema, config)).toBe(true);
   });
 
   it("rejects config with wrong version", () => {
@@ -60,8 +57,7 @@ describe("sponsorConfigSchema", () => {
       version: "2",
     };
 
-    const result = v.safeParse(sponsorConfigSchema, config);
-    expect(result.success).toBe(false);
+    expect(Value.Check(sponsorConfigSchema, config)).toBe(false);
   });
 
   it("rejects config with unknown platform type", () => {
@@ -70,8 +66,7 @@ describe("sponsorConfigSchema", () => {
       version: "1",
     };
 
-    const result = v.safeParse(sponsorConfigSchema, config);
-    expect(result.success).toBe(false);
+    expect(Value.Check(sponsorConfigSchema, config)).toBe(false);
   });
 
   it("rejects crypto platform without address", () => {
@@ -80,8 +75,7 @@ describe("sponsorConfigSchema", () => {
       version: "1",
     };
 
-    const result = v.safeParse(sponsorConfigSchema, config);
-    expect(result.success).toBe(false);
+    expect(Value.Check(sponsorConfigSchema, config)).toBe(false);
   });
 
   it("rejects config without version", () => {
@@ -89,8 +83,7 @@ describe("sponsorConfigSchema", () => {
       platforms: [],
     };
 
-    const result = v.safeParse(sponsorConfigSchema, config);
-    expect(result.success).toBe(false);
+    expect(Value.Check(sponsorConfigSchema, config)).toBe(false);
   });
 
   it("rejects config without platforms", () => {
@@ -98,8 +91,7 @@ describe("sponsorConfigSchema", () => {
       version: "1",
     };
 
-    const result = v.safeParse(sponsorConfigSchema, config);
-    expect(result.success).toBe(false);
+    expect(Value.Check(sponsorConfigSchema, config)).toBe(false);
   });
 
   it("rejects link platform with invalid url", () => {
@@ -108,8 +100,7 @@ describe("sponsorConfigSchema", () => {
       version: "1",
     };
 
-    const result = v.safeParse(sponsorConfigSchema, config);
-    expect(result.success).toBe(false);
+    expect(Value.Check(sponsorConfigSchema, config)).toBe(false);
   });
 
   it("rejects link platform with javascript: URL", () => {
@@ -119,8 +110,7 @@ describe("sponsorConfigSchema", () => {
       version: "1",
     };
 
-    const result = v.safeParse(sponsorConfigSchema, config);
-    expect(result.success).toBe(false);
+    expect(Value.Check(sponsorConfigSchema, config)).toBe(false);
   });
 
   it("rejects link platform with data: URL", () => {
@@ -129,7 +119,6 @@ describe("sponsorConfigSchema", () => {
       version: "1",
     };
 
-    const result = v.safeParse(sponsorConfigSchema, config);
-    expect(result.success).toBe(false);
+    expect(Value.Check(sponsorConfigSchema, config)).toBe(false);
   });
 });

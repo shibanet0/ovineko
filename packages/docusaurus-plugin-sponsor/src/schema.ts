@@ -1,50 +1,59 @@
-import * as v from "valibot";
+import { FormatRegistry, Type } from "@sinclair/typebox";
 
-const githubSponsorsPlatform = v.object({
-  label: v.optional(v.string()),
-  type: v.literal("github-sponsors"),
-  username: v.string(),
+FormatRegistry.Set("uri", (value) => {
+  try {
+    const url = new URL(value);
+    return url.protocol === "http:" || url.protocol === "https:";
+  } catch {
+    return false;
+  }
 });
 
-const patreonPlatform = v.object({
-  label: v.optional(v.string()),
-  type: v.literal("patreon"),
-  username: v.string(),
+const githubSponsorsPlatform = Type.Object({
+  label: Type.Optional(Type.String()),
+  type: Type.Literal("github-sponsors"),
+  username: Type.String(),
 });
 
-const koFiPlatform = v.object({
-  label: v.optional(v.string()),
-  type: v.literal("ko-fi"),
-  username: v.string(),
+const patreonPlatform = Type.Object({
+  label: Type.Optional(Type.String()),
+  type: Type.Literal("patreon"),
+  username: Type.String(),
 });
 
-const buyMeACoffeePlatform = v.object({
-  label: v.optional(v.string()),
-  type: v.literal("buy-me-a-coffee"),
-  username: v.string(),
+const koFiPlatform = Type.Object({
+  label: Type.Optional(Type.String()),
+  type: Type.Literal("ko-fi"),
+  username: Type.String(),
 });
 
-const openCollectivePlatform = v.object({
-  label: v.optional(v.string()),
-  slug: v.string(),
-  type: v.literal("open-collective"),
+const buyMeACoffeePlatform = Type.Object({
+  label: Type.Optional(Type.String()),
+  type: Type.Literal("buy-me-a-coffee"),
+  username: Type.String(),
 });
 
-const cryptoPlatform = v.object({
-  address: v.string(),
-  label: v.optional(v.string()),
-  network: v.string(),
-  type: v.literal("crypto"),
+const openCollectivePlatform = Type.Object({
+  label: Type.Optional(Type.String()),
+  slug: Type.String(),
+  type: Type.Literal("open-collective"),
 });
 
-const linkPlatform = v.object({
-  label: v.optional(v.string()),
-  title: v.string(),
-  type: v.literal("link"),
-  url: v.pipe(v.string(), v.url(), v.regex(/^https?:\/\//, "URL must use http or https protocol")),
+const cryptoPlatform = Type.Object({
+  address: Type.String(),
+  label: Type.Optional(Type.String()),
+  network: Type.String(),
+  type: Type.Literal("crypto"),
 });
 
-const platformSchema = v.variant("type", [
+const linkPlatform = Type.Object({
+  label: Type.Optional(Type.String()),
+  title: Type.String(),
+  type: Type.Literal("link"),
+  url: Type.String({ format: "uri" }),
+});
+
+const platformSchema = Type.Union([
   githubSponsorsPlatform,
   patreonPlatform,
   koFiPlatform,
@@ -54,10 +63,10 @@ const platformSchema = v.variant("type", [
   linkPlatform,
 ]);
 
-export const sponsorConfigSchema = v.object({
-  $schema: v.optional(v.string()),
-  description: v.optional(v.string()),
-  platforms: v.array(platformSchema),
-  title: v.optional(v.string()),
-  version: v.literal("1"),
+export const sponsorConfigSchema = Type.Object({
+  $schema: Type.Optional(Type.String()),
+  description: Type.Optional(Type.String()),
+  platforms: Type.Array(platformSchema),
+  title: Type.Optional(Type.String()),
+  version: Type.Literal("1"),
 });

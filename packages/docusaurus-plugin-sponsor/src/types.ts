@@ -1,4 +1,4 @@
-import type * as v from "valibot";
+import type { Static } from "@sinclair/typebox";
 
 import type { sponsorConfigSchema } from "./schema.js";
 
@@ -7,4 +7,4 @@ export interface PluginOptions {
   sponsorConfigPath?: string | undefined;
 }
 
-export type SponsorConfig = v.InferOutput<typeof sponsorConfigSchema>;
+export type SponsorConfig = Static<typeof sponsorConfigSchema>;

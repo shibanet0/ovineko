@@ -1,9 +1,11 @@
+import { type Static, Type } from "@sinclair/typebox";
+
 import type { LoadContext, Plugin } from "@docusaurus/types";
 
+import { Value } from "@sinclair/typebox/value";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import * as v from "valibot";
 
 import type { PluginOptions, SponsorConfig } from "./types.js";
 
@@ -11,9 +13,9 @@ import { sponsorConfigSchema } from "./schema.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const pluginOptionsSchema = v.object({
-  routePath: v.optional(v.string()),
-  sponsorConfigPath: v.optional(v.string()),
+const pluginOptionsSchema = Type.Object({
+  routePath: Type.Optional(Type.String()),
+  sponsorConfigPath: Type.Optional(Type.String()),
 });
 
 export default function pluginSponsor(
@@ -60,17 +62,14 @@ export default function pluginSponsor(
           { cause: error },
         );
       }
-      const result = v.safeParse(sponsorConfigSchema, json);
-      if (!result.success) {
-        const issues = result.issues
-          .map(
-            (issue) =>
-              `  - ${issue.message} (path: ${issue.path?.map((p) => p.key).join(".") ?? "<root>"})`,
-          )
+      if (!Value.Check(sponsorConfigSchema, json)) {
+        const errors = [...Value.Errors(sponsorConfigSchema, json)];
+        const issues = errors
+          .map((error) => `  - ${error.message} (path: ${error.path || "<root>"})`)
           .join("\n");
         throw new Error(`Invalid sponsor.json at ${configPath}:\n${issues}`);
       }
-      return result.output;
+      return json as SponsorConfig;
     },
 
     name: "docusaurus-plugin-sponsor",
@@ -82,12 +81,13 @@ export function validateOptions({
 }: {
   options: Record<string, unknown>;
 }): PluginOptions & { id: string } {
-  const result = v.safeParse(pluginOptionsSchema, options);
-  if (!result.success) {
-    throw new Error(`Invalid plugin options: ${result.issues.map((i) => i.message).join(", ")}`);
+  const id = (options.id as string) ?? "default";
+  if (!Value.Check(pluginOptionsSchema, options)) {
+    const errors = [...Value.Errors(pluginOptionsSchema, options)];
+    throw new Error(`Invalid plugin options: ${errors.map((e) => e.message).join(", ")}`);
   }
   return {
-    ...result.output,
-    id: (options.id as string) ?? "default",
+    ...(options as Static<typeof pluginOptionsSchema>),
+    id,
   };
 }

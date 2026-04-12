@@ -1,8 +1,8 @@
+import { Value } from "@sinclair/typebox/value";
 import { realpathSync } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import * as v from "valibot";
 
 import { sponsorConfigSchema } from "./schema.js";
 
@@ -28,10 +28,9 @@ export async function checkSponsorConfig(filePath: string): Promise<ValidationRe
     return { errors: [`Invalid JSON in ${resolved}`], ok: false };
   }
 
-  const result = v.safeParse(sponsorConfigSchema, json);
-  if (!result.success) {
-    const errors = result.issues.map(
-      (issue) => `${issue.message} (path: ${issue.path?.map((p) => p.key).join(".") ?? "<root>"})`,
+  if (!Value.Check(sponsorConfigSchema, json)) {
+    const errors = [...Value.Errors(sponsorConfigSchema, json)].map(
+      (error) => `${error.message} (path: ${error.path || "<root>"})`,
     );
     return { errors, ok: false };
   }

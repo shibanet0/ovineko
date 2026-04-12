@@ -44,5 +44,10 @@ export default {
     "Рендерить",
     "крипто",
     "коммита",
+    "boosty",
+    "tipeee",
+    "subscribestar",
+    "donorbox",
+    "nowpayments",
   ],
 };

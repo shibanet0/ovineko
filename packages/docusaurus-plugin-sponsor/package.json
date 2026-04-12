@@ -49,7 +49,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "valibot": "1"
+    "@sinclair/typebox": "0.34.49"
   },
   "devDependencies": {
     "@docusaurus/types": "3.10.0",

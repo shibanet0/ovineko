@@ -66,19 +66,19 @@ Replace `valibot` dependency with `@sinclair/typebox`. TypeBox schemas are JSON 
 
 Move `src/sponsor.schema.json` from a committed file to a build artifact in `dist/`.
 
-- [ ] create `scripts/generate-schema.ts` — imports `sponsorConfigSchema` from `src/schema.ts`, writes `JSON.stringify(schema, null, 2)` to `dist/sponsor.schema.json`
-- [ ] add `generate:schema` script to `package.json`: `"generate:schema": "tsx scripts/generate-schema.ts"`
-- [ ] wire into `build` script: `"build": "tsup && pnpm generate:schema"`
-- [ ] add `tsx` as a dev dependency (if not already present)
-- [ ] update `package.json` `exports` — change `"./sponsor.schema.json": "./src/sponsor.schema.json"` to `"./dist/sponsor.schema.json"`
+- [x] create `scripts/generate-schema.ts` — imports `sponsorConfigSchema` from `src/schema.ts`, writes `JSON.stringify(schema, null, 2)` to `dist/sponsor.schema.json`
+- [x] add `generate:schema` script to `package.json`: `"generate:schema": "tsx scripts/generate-schema.ts"`
+- [x] wire into `build` script: `"build": "tsup && pnpm generate:schema"`
+- [x] add `tsx` as a dev dependency (if not already present)
+- [x] update `package.json` `exports` — change `"./sponsor.schema.json": "./src/sponsor.schema.json"` to `"./dist/sponsor.schema.json"`
 
   Wait — exports should be: `"./sponsor.schema.json": "./dist/sponsor.schema.json"`
 
-- [ ] update `package.json` `files` — replace `"src/sponsor.schema.json"` with `"dist/sponsor.schema.json"` (or just keep `"dist"` which already covers it)
-- [ ] add `src/sponsor.schema.json` to `.gitignore` (root or package-level)
-- [ ] delete committed `src/sponsor.schema.json` from git (keep file, just untrack it or remove old file if it moves to dist)
-- [ ] run `pnpm build` to verify schema file is generated at `dist/sponsor.schema.json`
-- [ ] run tests — must pass before task 3
+- [x] update `package.json` `files` — replace `"src/sponsor.schema.json"` with `"dist/sponsor.schema.json"` (or just keep `"dist"` which already covers it)
+- [x] add `src/sponsor.schema.json` to `.gitignore` (root or package-level) — not needed, dist/ already in root .gitignore covers the output; src file was deleted from git
+- [x] delete committed `src/sponsor.schema.json` from git (keep file, just untrack it or remove old file if it moves to dist)
+- [x] run `pnpm build` to verify schema file is generated at `dist/sponsor.schema.json`
+- [x] run tests — must pass before task 3
 
 ### Task 3: Add 10 new sponsor platforms to schema
 

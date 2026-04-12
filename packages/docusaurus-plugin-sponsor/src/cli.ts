@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { sponsorConfigSchema } from "./schema.js";
+import { formatValidationErrors, sponsorConfigSchema } from "./schema.js";
 
 export interface ValidationResult {
   errors: string[];
@@ -29,10 +29,7 @@ export async function checkSponsorConfig(filePath: string): Promise<ValidationRe
   }
 
   if (!Value.Check(sponsorConfigSchema, json)) {
-    const errors = [...Value.Errors(sponsorConfigSchema, json)].map(
-      (error) => `${error.message} (path: ${error.path || "<root>"})`,
-    );
-    return { errors, ok: false };
+    return { errors: formatValidationErrors(json), ok: false };
   }
 
   return { errors: [], ok: true };

@@ -1,7 +1,7 @@
 import { Value } from "@sinclair/typebox/value";
 import { describe, expect, it } from "vitest";
 
-import { sponsorConfigSchema } from "./schema.js";
+import { formatValidationErrors, sponsorConfigSchema } from "./schema.js";
 
 describe("sponsorConfigSchema", () => {
   it("accepts a valid config with all platform types", () => {
@@ -105,7 +105,7 @@ describe("sponsorConfigSchema", () => {
 
   it("rejects link platform with javascript: URL", () => {
     const config = {
-      // eslint-disable-next-line sonarjs/code-eval -- testing that dangerous URLs are rejected
+      // eslint-disable-next-line sonarjs/code-eval, no-script-url -- testing that dangerous URLs are rejected
       platforms: [{ title: "Test", type: "link", url: "javascript:alert(1)" }],
       version: "1",
     };
@@ -197,7 +197,7 @@ describe("sponsorConfigSchema", () => {
 
       it(`rejects ${type} platform with javascript: url`, () => {
         const config = {
-          // eslint-disable-next-line sonarjs/code-eval -- testing that dangerous URLs are rejected
+          // eslint-disable-next-line sonarjs/code-eval, no-script-url -- testing that dangerous URLs are rejected
           platforms: [{ type, url: "javascript:alert(1)" }],
           version: "1",
         };
@@ -238,5 +238,70 @@ describe("sponsorConfigSchema", () => {
       version: "1",
     };
     expect(Value.Check(sponsorConfigSchema, config)).toBe(true);
+  });
+
+  describe("formatValidationErrors", () => {
+    it("gives specific field errors for crypto platform missing address", () => {
+      const config = {
+        platforms: [{ network: "Bitcoin", type: "crypto" }],
+        version: "1",
+      };
+      const errors = formatValidationErrors(config);
+      expect(errors.some((e) => e.includes("/platforms/0/address"))).toBe(true);
+    });
+
+    it("gives specific field errors for link platform with invalid url", () => {
+      const config = {
+        platforms: [{ title: "Test", type: "link", url: "not-a-url" }],
+        version: "1",
+      };
+      const errors = formatValidationErrors(config);
+      expect(errors.some((e) => e.includes("/platforms/0/url"))).toBe(true);
+    });
+
+    it("reports unknown platform type", () => {
+      const config = {
+        platforms: [{ type: "unknown", username: "test" }],
+        version: "1",
+      };
+      const errors = formatValidationErrors(config);
+      expect(errors.some((e) => e.includes('Unknown platform type "unknown"'))).toBe(true);
+    });
+
+    it("reports missing type field", () => {
+      const config = {
+        platforms: [{ username: "test" }],
+        version: "1",
+      };
+      const errors = formatValidationErrors(config);
+      expect(errors.some((e) => e.includes('Missing required "type" field'))).toBe(true);
+    });
+
+    it("reports unknown type for Object.prototype keys like toString", () => {
+      const config = {
+        platforms: [{ type: "toString", username: "test" }],
+        version: "1",
+      };
+      const errors = formatValidationErrors(config);
+      expect(errors.some((e) => e.includes('Unknown platform type "toString"'))).toBe(true);
+    });
+
+    it("reports unknown type for constructor prototype key", () => {
+      const config = {
+        platforms: [{ type: "constructor", username: "test" }],
+        version: "1",
+      };
+      const errors = formatValidationErrors(config);
+      expect(errors.some((e) => e.includes('Unknown platform type "constructor"'))).toBe(true);
+    });
+
+    it("gives specific errors for username platform missing username", () => {
+      const config = {
+        platforms: [{ type: "patreon" }],
+        version: "1",
+      };
+      const errors = formatValidationErrors(config);
+      expect(errors.some((e) => e.includes("/platforms/0/username"))).toBe(true);
+    });
   });
 });

@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from "react";
 
 import Layout from "@theme/Layout";
 
-import type { SponsorConfig } from "../../types.js";
+import type { SponsorConfig } from "../../types";
 
-import { QrCodeModal } from "./QrCodeModal.js";
+import { QrCodeModal } from "./QrCodeModal";
 import styles from "./SponsorPage.module.css";
 
 type Platform = SponsorConfig["platforms"][number];
@@ -166,11 +166,55 @@ function getPlatformUrl(platform: Platform): string | undefined {
   }
 }
 
+const URL_DISPLAY_TYPES = new Set(["donorbox", "link", "nowpayments", "paypal", "stripe"]);
+
+function CardBody({
+  label,
+  platform,
+  url,
+}: {
+  label: string;
+  platform: Platform;
+  url: string | undefined;
+}) {
+  const [showQr, setShowQr] = useState(false);
+
+  if (platform.type === "crypto") {
+    return (
+      <>
+        <span className={styles.address}>{platform.address}</span>
+        <CopyButton text={platform.address} />
+        <button className={styles.qrButton} onClick={() => setShowQr(true)} type="button">
+          Show QR code
+        </button>
+        {showQr && <QrCodeModal address={platform.address} onClose={() => setShowQr(false)} />}
+      </>
+    );
+  }
+
+  if (URL_DISPLAY_TYPES.has(platform.type)) {
+    return (
+      <a className={styles.link} href={url} rel="noopener noreferrer" target="_blank">
+        {url}
+      </a>
+    );
+  }
+
+  if (url) {
+    return (
+      <a className={styles.link} href={url} rel="noopener noreferrer" target="_blank">
+        Visit {label}
+      </a>
+    );
+  }
+
+  return null;
+}
+
 function PlatformCard({ platform }: { platform: Platform }) {
   const emoji = PLATFORM_EMOJI[platform.type] ?? "\uD83D\uDCB0";
   const label = getPlatformLabel(platform);
   const url = getPlatformUrl(platform);
-  const [showQr, setShowQr] = useState(false);
 
   return (
     <div className={styles.card}>
@@ -179,28 +223,7 @@ function PlatformCard({ platform }: { platform: Platform }) {
         <h3 className={styles.cardTitle}>{label}</h3>
       </div>
       <div className={styles.cardBody}>
-        {platform.type === "crypto" ? (
-          <>
-            <span className={styles.address}>{platform.address}</span>
-            <CopyButton text={platform.address} />
-            <button className={styles.qrButton} onClick={() => setShowQr(true)} type="button">
-              Show QR code
-            </button>
-            {showQr && <QrCodeModal address={platform.address} onClose={() => setShowQr(false)} />}
-          </>
-        ) : platform.type === "link" ||
-          platform.type === "paypal" ||
-          platform.type === "stripe" ||
-          platform.type === "donorbox" ||
-          platform.type === "nowpayments" ? (
-          <a className={styles.link} href={url} rel="noopener noreferrer" target="_blank">
-            {url}
-          </a>
-        ) : url ? (
-          <a className={styles.link} href={url} rel="noopener noreferrer" target="_blank">
-            Visit {label}
-          </a>
-        ) : null}
+        <CardBody label={label} platform={platform} url={url} />
       </div>
     </div>
   );

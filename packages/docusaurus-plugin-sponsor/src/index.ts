@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 
 import type { PluginOptions, SponsorConfig } from "./types.js";
 
-import { sponsorConfigSchema } from "./schema.js";
+import { formatValidationErrors, sponsorConfigSchema } from "./schema.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -64,9 +64,8 @@ export default function pluginSponsor(
         );
       }
       if (!Value.Check(sponsorConfigSchema, json)) {
-        const errors = [...Value.Errors(sponsorConfigSchema, json)];
-        const issues = errors
-          .map((error) => `  - ${error.message} (path: ${error.path || "<root>"})`)
+        const issues = formatValidationErrors(json)
+          .map((msg) => `  - ${msg}`)
           .join("\n");
         throw new Error(`Invalid sponsor.json at ${configPath}:\n${issues}`);
       }

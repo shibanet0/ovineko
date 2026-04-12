@@ -39,6 +39,7 @@ This monorepo contains the following packages:
 - **@ovineko/clean-pkg-json**: Zero-config tool to clean package.json before publishing and restore it after
 - **@ovineko/datamitsu-config**: Internal configuration package for datamitsu tooling (linting, formatting, etc.)
 - **@ovineko/fastify-base**: Pre-configured Fastify server with Sentry, Prometheus, OpenTelemetry, healthcheck, and other common integrations
+- **@ovineko/docusaurus-plugin-sponsor**: Docusaurus plugin that renders a /sponsor page from a sponsor.json config file with 17 platform types and crypto QR codes
 
 ## Repository Structure
 
@@ -56,7 +57,8 @@ ovineko/
 │   ├── react-router/           # Type-safe React Router v7 wrapper (valibot validation)
 │   ├── clean-pkg-json/         # Package.json cleanup tool for publishing
 │   ├── datamitsu-config/       # Shared config for datamitsu tooling
-│   └── fastify-base/           # Pre-configured Fastify server with observability
+│   ├── fastify-base/           # Pre-configured Fastify server with observability
+│   └── docusaurus-plugin-sponsor/ # Docusaurus sponsor page plugin (TypeBox schema, QR codes)
 ├── website/                     # Documentation site (Docusaurus)
 ├── turbo.json                  # Turborepo build orchestration config
 ├── pnpm-workspace.yaml         # pnpm workspace configuration
@@ -81,6 +83,7 @@ ovineko/
 - `react@19` - React library (peer dependency)
 - `react-router@7` - Routing foundation for @ovineko/react-router
 - `valibot` - Runtime validation library (used in react-router for params/search params)
+- `@sinclair/typebox` - JSON Schema Type Builder with static type inference (used in docusaurus-plugin-sponsor)
 - `@sentry/react` - Error tracking integration (optional peer dependency)
 
 ### Build & Bundling
@@ -402,6 +405,17 @@ Key architecture notes:
 
 - Automatically runs via npm lifecycle hooks
 - No manual invocation needed
+
+### @ovineko/docusaurus-plugin-sponsor
+
+- Uses `@sinclair/typebox` for schema validation (TypeBox schemas are JSON Schema natively)
+- JSON schema file is generated at build time into `dist/sponsor.schema.json` via `scripts/generate-schema.ts` (not committed to git)
+- Build command: `tsup && pnpm generate:schema`
+- 17 platform types: 11 username-based, 4 url-based, crypto, and link
+- `open-collective` uses a `slug` field instead of `username`
+- Crypto wallets include a QR code modal using the `qrcode` library (canvas rendering)
+- Theme component at `src/theme/SponsorPage/` is not compiled by tsup — shipped as raw TSX for Docusaurus swizzling
+- CLI binary: `ovineko-sponsor` for validating sponsor.json files
 
 ## Documentation Policy
 

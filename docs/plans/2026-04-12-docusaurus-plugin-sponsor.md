@@ -56,11 +56,11 @@
 
 ### Task 2: Настроить сборку и TypeScript
 
-- [ ] Создать `tsconfig.json` (extends `@shibanet0/datamitsu-config/tsconfig/react-library.json`, outDir `dist`, declaration, jsx react-jsx)
-- [ ] Создать `tsup.config.ts` — два конфига в массиве: (1) основной: entries `src/index.ts` + `src/theme/SponsorPage/index.tsx`, format ESM, external `[@docusaurus/core, react]`, onSuccess → tsc --emitDeclarationOnly; (2) CLI: entry `src/cli.ts`, format ESM, banner `#!/usr/bin/env node`
-- [ ] Создать `vitest.config.ts` (happy-dom, @vitejs/plugin-react, globals, setupFiles `./test/setup.ts`, coverage v8)
-- [ ] Создать `test/setup.ts` (extend jest-dom matchers, cleanup afterEach, suppress console)
-- [ ] Запустить `pnpm install` из корня репо — убедиться что пакет подхватился
+- [x] Создать `tsconfig.json` (extends `@shibanet0/datamitsu-config/tsconfig/react-library.json`, outDir `dist`, declaration, jsx react-jsx)
+- [x] Создать `tsup.config.ts` — два конфига в массиве: (1) основной: entries `src/index.ts` + `src/theme/SponsorPage/index.tsx`, format ESM, external `[@docusaurus/core, react]`, onSuccess → tsc --emitDeclarationOnly; (2) CLI: entry `src/cli.ts`, format ESM, banner `#!/usr/bin/env node`
+- [x] Создать `vitest.config.ts` (happy-dom, @vitejs/plugin-react, globals, setupFiles `./test/setup.ts`, coverage v8)
+- [x] Создать `test/setup.ts` (extend jest-dom matchers, cleanup afterEach, suppress console)
+- [x] Запустить `pnpm install` из корня репо — убедиться что пакет подхватился
 
 ### Task 3: Типы и схема (`src/types.ts`, `src/schema.ts`, `src/sponsor.schema.json`)
 

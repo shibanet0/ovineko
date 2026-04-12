@@ -1,13 +1,15 @@
 import { FormatRegistry, Type } from "@sinclair/typebox";
 
-FormatRegistry.Set("uri", (value) => {
-  try {
-    const url = new URL(value);
-    return url.protocol === "http:" || url.protocol === "https:";
-  } catch {
-    return false;
-  }
-});
+if (!FormatRegistry.Has("uri")) {
+  FormatRegistry.Set("uri", (value) => {
+    try {
+      const url = new URL(value);
+      return url.protocol === "http:" || url.protocol === "https:";
+    } catch {
+      return false;
+    }
+  });
+}
 
 const githubSponsorsPlatform = Type.Object(
   {

@@ -72,10 +72,10 @@
 
 ### Task 4: Docusaurus плагин (`src/index.ts`)
 
-- [ ] Создать `src/index.ts`: функция-плагин читает `options.sponsorConfigPath` (default `path.join(context.siteDir, "sponsor.json")`), валидирует через valibot, бросает ошибку если не найден/невалиден
-- [ ] В `contentLoaded`: `actions.createData("sponsor-config.json", JSON.stringify(content))`, затем `actions.addRoute({ path: options.routePath ?? "/sponsor", component: fileURLToPath(new URL("./theme/SponsorPage/index.js", import.meta.url)), exact: true, modules: { config: configDataPath } })`
-- [ ] Экспортировать `validateOptions` через valibot или минимальную проверку (Docusaurus требует)
-- [ ] Запустить `pnpm build` — убедиться что собирается без ошибок
+- [x] Создать `src/index.ts`: функция-плагин читает `options.sponsorConfigPath` (default `path.join(context.siteDir, "sponsor.json")`), валидирует через valibot, бросает ошибку если не найден/невалиден
+- [x] В `contentLoaded`: `actions.createData("sponsor-config.json", JSON.stringify(content))`, затем `actions.addRoute({ path: options.routePath ?? "/sponsor", component: fileURLToPath(new URL("./theme/SponsorPage/index.js", import.meta.url)), exact: true, modules: { config: configDataPath } })`
+- [x] Экспортировать `validateOptions` через valibot или минимальную проверку (Docusaurus требует)
+- [x] Запустить `pnpm build` — убедиться что собирается без ошибок
 
 ### Task 5: CLI-заглушка (`src/cli.ts`)
 

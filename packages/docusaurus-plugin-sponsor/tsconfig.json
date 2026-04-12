@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/tsconfig",
   "extends": "@shibanet0/datamitsu-config/tsconfig/react-library.json",
   "compilerOptions": {
-    "types": ["@testing-library/jest-dom/vitest"],
+    "types": ["@testing-library/jest-dom/vitest", "node"],
     "outDir": "dist",
     "sourceMap": false,
     "noEmit": false,

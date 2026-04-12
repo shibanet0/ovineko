@@ -1,4 +1,63 @@
-// Docusaurus plugin entry — implementation in Task 4
-export default function pluginSponsor(): { name: string } {
-  return { name: "docusaurus-plugin-sponsor" };
+import type { LoadContext, Plugin } from "@docusaurus/types";
+
+import fs from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import * as v from "valibot";
+
+import type { PluginOptions, SponsorConfig } from "./types.js";
+
+import { sponsorConfigSchema } from "./schema.js";
+
+const pluginOptionsSchema = v.object({
+  routePath: v.optional(v.string()),
+  sponsorConfigPath: v.optional(v.string()),
+});
+
+export default function pluginSponsor(
+  context: LoadContext,
+  options: PluginOptions,
+): Plugin<SponsorConfig> {
+  const configPath = options.sponsorConfigPath ?? path.join(context.siteDir, "sponsor.json");
+
+  return {
+    async contentLoaded({ actions, content }) {
+      const configDataPath = await actions.createData(
+        "sponsor-config.json",
+        JSON.stringify(content),
+      );
+
+      const componentPath = fileURLToPath(new URL("theme/SponsorPage/index.js", import.meta.url));
+
+      actions.addRoute({
+        component: componentPath,
+        exact: true,
+        modules: { config: configDataPath },
+        path: options.routePath ?? "/sponsor",
+      });
+    },
+
+    async loadContent() {
+      const raw = await fs.readFile(configPath, "utf8");
+      const json: unknown = JSON.parse(raw);
+      const result = v.safeParse(sponsorConfigSchema, json);
+      if (!result.success) {
+        const issues = result.issues
+          .map((issue) => `  - ${issue.message} (path: ${issue.path?.map((p) => p.key).join(".")})`)
+          .join("\n");
+        throw new Error(`Invalid sponsor.json at ${configPath}:\n${issues}`);
+      }
+      return result.output;
+    },
+
+    name: "docusaurus-plugin-sponsor",
+  };
+}
+
+export function validateOptions({ options }: { options: unknown }): PluginOptions {
+  const result = v.safeParse(pluginOptionsSchema, options);
+  if (!result.success) {
+    throw new Error(`Invalid plugin options: ${result.issues.map((i) => i.message).join(", ")}`);
+  }
+  return result.output;
 }

@@ -70,10 +70,17 @@ async function main(): Promise<void> {
   }
 }
 
-const isDirectRun =
-  process.argv[1] &&
-  realpathSync(path.resolve(process.argv[1])) ===
-    realpathSync(path.resolve(fileURLToPath(import.meta.url)));
+let isDirectRun = false;
+try {
+  const argv1 = process.argv[1];
+  if (argv1) {
+    isDirectRun =
+      realpathSync(path.resolve(argv1)) ===
+      realpathSync(path.resolve(fileURLToPath(import.meta.url)));
+  }
+} catch {
+  // process.argv[1] may not exist (e.g. symlink removed, test runners)
+}
 
 if (isDirectRun) {
   main();

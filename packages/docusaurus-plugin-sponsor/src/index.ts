@@ -43,7 +43,15 @@ export default function pluginSponsor(
 
     async loadContent() {
       const raw = await fs.readFile(configPath, "utf8");
-      const json: unknown = JSON.parse(raw);
+      let json: unknown;
+      try {
+        json = JSON.parse(raw);
+      } catch (error) {
+        throw new Error(
+          `Invalid JSON in ${configPath}: ${error instanceof Error ? error.message : String(error)}`,
+          { cause: error },
+        );
+      }
       const result = v.safeParse(sponsorConfigSchema, json);
       if (!result.success) {
         const issues = result.issues

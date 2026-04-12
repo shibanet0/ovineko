@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import QRCode from "qrcode";
 
@@ -6,12 +6,15 @@ import styles from "./SponsorPage.module.css";
 
 interface QrCodeModalProps {
   address: string;
+  label: string;
   onClose: () => void;
 }
 
-export function QrCodeModal({ address, onClose }: QrCodeModalProps): React.JSX.Element {
+export function QrCodeModal({ address, label, onClose }: QrCodeModalProps): React.JSX.Element {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
+  const [copied, setCopied] = useState(false);
+  const timerRef = useRef<null | ReturnType<typeof setTimeout>>(null);
 
   useEffect(() => {
     if (canvasRef.current) {
@@ -22,6 +25,30 @@ export function QrCodeModal({ address, onClose }: QrCodeModalProps): React.JSX.E
   useEffect(() => {
     overlayRef.current?.focus();
   }, []);
+
+  useEffect(
+    () => () => {
+      if (timerRef.current !== null) {
+        clearTimeout(timerRef.current);
+      }
+    },
+    [],
+  );
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(address);
+      setCopied(true);
+      if (timerRef.current !== null) {
+        clearTimeout(timerRef.current);
+      }
+      timerRef.current = setTimeout(() => {
+        setCopied(false);
+      }, 2000);
+    } catch {
+      // Clipboard API unavailable (non-HTTPS, permissions denied, etc.)
+    }
+  };
 
   const handleOverlayClick = useCallback(
     (e: React.MouseEvent) => {
@@ -54,10 +81,17 @@ export function QrCodeModal({ address, onClose }: QrCodeModalProps): React.JSX.E
       tabIndex={-1}
     >
       <div className={styles.modalBox}>
+        <h3 className={styles.modalTitle}>{label}</h3>
         <canvas ref={canvasRef} />
-        <button className={styles.modalClose} onClick={onClose} type="button">
-          Close
-        </button>
+        <p className={styles.modalAddress}>{address}</p>
+        <div className={styles.modalActions}>
+          <button className={styles.copyButton} onClick={handleCopy} type="button">
+            {copied ? "Copied!" : "Copy address"}
+          </button>
+          <button className={styles.modalClose} onClick={onClose} type="button">
+            Close
+          </button>
+        </div>
       </div>
     </div>
   );

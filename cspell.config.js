@@ -2,7 +2,7 @@ import { config } from "./.datamitsu/cspell.config.js";
 
 export default {
   ...config,
-  ignorePaths: [...config.ignorePaths, "**/*.tsbuildinfo"],
+  ignorePaths: [...config.ignorePaths, "**/*.tsbuildinfo", "**/sponsor.json"],
   words: [
     ...config.words,
     "postpack",

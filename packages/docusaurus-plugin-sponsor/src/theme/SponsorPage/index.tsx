@@ -183,11 +183,15 @@ function CardBody({
     return (
       <>
         <span className={styles.address}>{platform.address}</span>
-        <CopyButton text={platform.address} />
-        <button className={styles.qrButton} onClick={() => setShowQr(true)} type="button">
-          Show QR code
-        </button>
-        {showQr && <QrCodeModal address={platform.address} onClose={() => setShowQr(false)} />}
+        <div className={styles.cardActions}>
+          <CopyButton text={platform.address} />
+          <button className={styles.qrButton} onClick={() => setShowQr(true)} type="button">
+            Show QR code
+          </button>
+        </div>
+        {showQr && (
+          <QrCodeModal address={platform.address} label={label} onClose={() => setShowQr(false)} />
+        )}
       </>
     );
   }

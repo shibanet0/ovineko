@@ -115,18 +115,18 @@ Add platforms from revise.txt that are not yet supported.
 
 Add a "Show QR code" button to crypto wallet `PlatformCard` that opens a modal containing a canvas-rendered QR code, generated at runtime with `qrcode`.
 
-- [ ] add `qrcode` as a production dependency in `package.json`
-- [ ] add `@types/qrcode` as a dev dependency in `package.json`
-- [ ] create `QrCodeModal` component in `src/theme/SponsorPage/` — receives `address: string` and `onClose: () => void`
+- [x] add `qrcode` as a production dependency in `package.json`
+- [x] add `@types/qrcode` as a dev dependency in `package.json`
+- [x] create `QrCodeModal` component in `src/theme/SponsorPage/` — receives `address: string` and `onClose: () => void`
   - renders a full-screen overlay (CSS: `position: fixed; inset: 0; background: rgba(0,0,0,0.5)`)
   - contains a centered box with a `<canvas ref>` and a close button
   - `useEffect` calls `QRCode.toCanvas(canvasRef.current, address)` when mounted
   - closes on overlay click or Escape key (`useEffect` for keydown)
-- [ ] add `showQr` state + "Show QR code" button to crypto section of `PlatformCard`
-- [ ] add modal CSS to `SponsorPage.module.css` (overlay, modal box, close button styles)
-- [ ] write tests for `QrCodeModal` — renders canvas, closes on overlay click, closes on Escape
-- [ ] write test for `PlatformCard` crypto — "Show QR code" button shows modal
-- [ ] run tests — must pass before task 5
+- [x] add `showQr` state + "Show QR code" button to crypto section of `PlatformCard`
+- [x] add modal CSS to `SponsorPage.module.css` (overlay, modal box, close button styles)
+- [x] write tests for `QrCodeModal` — renders canvas, closes on overlay click, closes on Escape
+- [x] write test for `PlatformCard` crypto — "Show QR code" button shows modal
+- [x] run tests — must pass before task 5
 
 ### Task 5: Verify acceptance criteria
 

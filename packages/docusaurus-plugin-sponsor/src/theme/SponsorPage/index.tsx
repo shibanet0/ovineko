@@ -4,6 +4,7 @@ import Layout from "@theme/Layout";
 
 import type { SponsorConfig } from "../../types.js";
 
+import { QrCodeModal } from "./QrCodeModal.js";
 import styles from "./SponsorPage.module.css";
 
 type Platform = SponsorConfig["platforms"][number];
@@ -169,6 +170,7 @@ function PlatformCard({ platform }: { platform: Platform }) {
   const emoji = PLATFORM_EMOJI[platform.type] ?? "\uD83D\uDCB0";
   const label = getPlatformLabel(platform);
   const url = getPlatformUrl(platform);
+  const [showQr, setShowQr] = useState(false);
 
   return (
     <div className={styles.card}>
@@ -181,6 +183,10 @@ function PlatformCard({ platform }: { platform: Platform }) {
           <>
             <span className={styles.address}>{platform.address}</span>
             <CopyButton text={platform.address} />
+            <button className={styles.qrButton} onClick={() => setShowQr(true)} type="button">
+              Show QR code
+            </button>
+            {showQr && <QrCodeModal address={platform.address} onClose={() => setShowQr(false)} />}
           </>
         ) : platform.type === "link" ||
           platform.type === "paypal" ||

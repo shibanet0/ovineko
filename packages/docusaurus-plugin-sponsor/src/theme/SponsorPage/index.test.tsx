@@ -10,6 +10,12 @@ vi.mock("./SponsorPage.module.css", () => ({
   default: new Proxy({}, { get: (_target, prop) => String(prop) }),
 }));
 
+vi.mock("qrcode", () => ({
+  default: {
+    toCanvas: vi.fn().mockResolvedValue(),
+  },
+}));
+
 const fullConfig: SponsorConfig = {
   description: "If this work saves you time, consider supporting it.",
   platforms: [
@@ -184,6 +190,27 @@ describe("SponsorPage", () => {
         expect(link).toHaveAttribute("target", "_blank");
       });
     }
+  });
+
+  it("shows 'Show QR code' button on crypto cards", () => {
+    render(<SponsorPage config={fullConfig} />);
+    expect(screen.getByText("Show QR code")).toBeInTheDocument();
+  });
+
+  it("opens QR modal when 'Show QR code' is clicked", () => {
+    render(<SponsorPage config={fullConfig} />);
+    const qrButton = screen.getByText("Show QR code");
+    fireEvent.click(qrButton);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(screen.getByText("Close")).toBeInTheDocument();
+  });
+
+  it("closes QR modal when close button is clicked", () => {
+    render(<SponsorPage config={fullConfig} />);
+    fireEvent.click(screen.getByText("Show QR code"));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    fireEvent.click(screen.getByText("Close"));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
   it("copy button handles clipboard failure gracefully", async () => {

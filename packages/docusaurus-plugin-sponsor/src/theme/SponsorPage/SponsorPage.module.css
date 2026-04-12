@@ -106,3 +106,54 @@
 .link:hover {
   text-decoration: underline;
 }
+
+.qrButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-button-border-radius, 4px);
+  background: transparent;
+  color: var(--ifm-color-secondary-darkest);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+  align-self: flex-start;
+}
+
+.qrButton:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+}
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modalBox {
+  background: var(--ifm-background-color, #fff);
+  border-radius: var(--ifm-card-border-radius, 8px);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.modalClose {
+  padding: 0.4rem 1.5rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-button-border-radius, 4px);
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.9rem;
+}

@@ -48,7 +48,7 @@ Create `sponsor.json` in your site root:
 
 ```json
 {
-  "$schema": "./node_modules/@ovineko/docusaurus-plugin-sponsor/src/sponsor.schema.json",
+  "$schema": "./node_modules/@ovineko/docusaurus-plugin-sponsor/dist/sponsor.schema.json",
   "version": "1",
   "title": "Support the project",
   "platforms": [

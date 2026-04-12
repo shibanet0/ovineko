@@ -1,5 +1,5 @@
 {
-  "$schema": "../packages/docusaurus-plugin-sponsor/src/sponsor.schema.json",
+  "$schema": "../packages/docusaurus-plugin-sponsor/dist/sponsor.schema.json",
   "version": "1",
   "title": "Support Ovineko",
   "description": "If this work saves you time, consider supporting it.",

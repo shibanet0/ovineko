@@ -142,9 +142,9 @@ Add a "Show QR code" button to crypto wallet `PlatformCard` that opens a modal c
 
 ### Task 6: Update documentation
 
-- [ ] update `website/docs/` sponsor plugin page with new platforms list
-- [ ] update README.md `$schema` import path example if it changed
-- [ ] update `website/static/llms.txt` if needed
+- [x] update `website/docs/` sponsor plugin page with new platforms list
+- [x] update README.md `$schema` import path example if it changed
+- [x] update `website/static/llms.txt` if needed
 
 ## Technical Details
 

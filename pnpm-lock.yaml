@@ -55,6 +55,12 @@ importers:
         specifier: "19"
         version: 19.2.4
 
+  packages/docusaurus-plugin-sponsor:
+    devDependencies:
+      "@shibanet0/datamitsu-config":
+        specifier: 0.0.3-alpha-26
+        version: 0.0.3-alpha-26
+
   packages/fastify-base:
     devDependencies:
       "@ovineko/datamitsu-config":

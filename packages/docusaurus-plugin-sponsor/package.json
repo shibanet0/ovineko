@@ -1,0 +1,14 @@
+{
+  "name": "@ovineko/docusaurus-plugin-sponsor",
+  "version": "0.0.0",
+  "description": "",
+  "keywords": [],
+  "license": "MIT",
+  "author": "Alexander Svinarev <shibanet0@gmail.com> (shibanet0.com)",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {},
+  "devDependencies": {
+    "@shibanet0/datamitsu-config": "0.0.3-alpha-26"
+  }
+}

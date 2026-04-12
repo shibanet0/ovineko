@@ -7,7 +7,7 @@ const execAsync = promisify(exec);
 export default tsup.defineConfig([
   {
     clean: true,
-    entry: ["src/index.ts", "src/theme/SponsorPage/index.tsx"],
+    entry: ["src/index.ts"],
     external: ["@docusaurus/core", "react", /^@docusaurus\//, /^@theme\//],
     format: "esm",
     async onSuccess() {

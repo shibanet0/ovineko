@@ -7,18 +7,6 @@
     {
       "type": "github-sponsors",
       "username": "shibanet0"
-    },
-    {
-      "type": "crypto",
-      "network": "Bitcoin",
-      "address": "TODO_REPLACE_WITH_REAL_BTC_ADDRESS",
-      "label": "Bitcoin"
-    },
-    {
-      "type": "crypto",
-      "network": "Ethereum",
-      "address": "TODO_REPLACE_WITH_REAL_ETH_ADDRESS",
-      "label": "Ethereum"
     }
   ]
 }

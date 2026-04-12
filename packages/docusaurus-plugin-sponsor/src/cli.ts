@@ -1,3 +1,4 @@
+import { realpathSync } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -30,7 +31,7 @@ export async function checkSponsorConfig(filePath: string): Promise<ValidationRe
   const result = v.safeParse(sponsorConfigSchema, json);
   if (!result.success) {
     const errors = result.issues.map(
-      (issue) => `${issue.message} (path: ${issue.path?.map((p) => p.key).join(".")})`,
+      (issue) => `${issue.message} (path: ${issue.path?.map((p) => p.key).join(".") ?? "<root>"})`,
     );
     return { errors, ok: false };
   }
@@ -70,7 +71,9 @@ async function main(): Promise<void> {
 }
 
 const isDirectRun =
-  process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+  process.argv[1] &&
+  realpathSync(path.resolve(process.argv[1])) ===
+    realpathSync(path.resolve(fileURLToPath(import.meta.url)));
 
 if (isDirectRun) {
   main();

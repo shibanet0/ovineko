@@ -9,6 +9,8 @@ import type { PluginOptions, SponsorConfig } from "./types.js";
 
 import { sponsorConfigSchema } from "./schema.js";
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
 const pluginOptionsSchema = v.object({
   routePath: v.optional(v.string()),
   sponsorConfigPath: v.optional(v.string()),
@@ -27,14 +29,16 @@ export default function pluginSponsor(
         JSON.stringify(content),
       );
 
-      const componentPath = fileURLToPath(new URL("theme/SponsorPage/index.js", import.meta.url));
-
       actions.addRoute({
-        component: componentPath,
+        component: "@theme/SponsorPage",
         exact: true,
         modules: { config: configDataPath },
         path: options.routePath ?? "/sponsor",
       });
+    },
+
+    getThemePath() {
+      return path.join(__dirname, "../src/theme");
     },
 
     async loadContent() {
@@ -43,7 +47,10 @@ export default function pluginSponsor(
       const result = v.safeParse(sponsorConfigSchema, json);
       if (!result.success) {
         const issues = result.issues
-          .map((issue) => `  - ${issue.message} (path: ${issue.path?.map((p) => p.key).join(".")})`)
+          .map(
+            (issue) =>
+              `  - ${issue.message} (path: ${issue.path?.map((p) => p.key).join(".") ?? "<root>"})`,
+          )
           .join("\n");
         throw new Error(`Invalid sponsor.json at ${configPath}:\n${issues}`);
       }

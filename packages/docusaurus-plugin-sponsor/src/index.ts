@@ -54,10 +54,17 @@ export default function pluginSponsor(
   };
 }
 
-export function validateOptions({ options }: { options: unknown }): PluginOptions {
+export function validateOptions({
+  options,
+}: {
+  options: Record<string, unknown>;
+}): PluginOptions & { id: string } {
   const result = v.safeParse(pluginOptionsSchema, options);
   if (!result.success) {
     throw new Error(`Invalid plugin options: ${result.issues.map((i) => i.message).join(", ")}`);
   }
-  return result.output;
+  return {
+    ...result.output,
+    id: (options.id as string) ?? "default",
+  };
 }

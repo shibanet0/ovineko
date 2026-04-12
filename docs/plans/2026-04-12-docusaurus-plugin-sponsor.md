@@ -94,11 +94,11 @@
 
 ### Task 7: Подключить к website
 
-- [ ] Добавить `"@ovineko/docusaurus-plugin-sponsor": "workspace:*"` в `website/package.json` dependencies
-- [ ] Создать `website/sponsor.json` с placeholder данными (GitHub Sponsors username + placeholder крипто-адреса с пометками TODO)
-- [ ] Добавить plugin в `website/docusaurus.config.ts`: `plugins: [["@ovineko/docusaurus-plugin-sponsor", { sponsorConfigPath: "./sponsor.json" }]]`
-- [ ] Добавить `{ label: "Sponsor ❤️", to: "/sponsor", position: "right" }` в navbar
-- [ ] Запустить `pnpm install` из корня → `cd website && pnpm build` — убедиться что сборка проходит
+- [x] Добавить `"@ovineko/docusaurus-plugin-sponsor": "workspace:*"` в `website/package.json` dependencies
+- [x] Создать `website/sponsor.json` с placeholder данными (GitHub Sponsors username + placeholder крипто-адреса с пометками TODO)
+- [x] Добавить plugin в `website/docusaurus.config.ts`: `plugins: [["@ovineko/docusaurus-plugin-sponsor", { sponsorConfigPath: "./sponsor.json" }]]`
+- [x] Добавить `{ label: "Sponsor ❤️", to: "/sponsor", position: "right" }` в navbar
+- [x] Запустить `pnpm install` из корня → `cd website && pnpm build` — убедиться что сборка проходит
 
 ### Task 8: Создать `README.md`
 

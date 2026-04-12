@@ -33,6 +33,8 @@
     },
     "./sponsor.schema.json": "./src/sponsor.schema.json"
   },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "bin": {
     "ovineko-sponsor": "./dist/cli.js"
   },

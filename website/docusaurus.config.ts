@@ -30,6 +30,15 @@ const config: Config = {
   onBrokenAnchors: "throw",
   onBrokenLinks: "throw",
   organizationName: "ovineko",
+  plugins: [
+    [
+      "@ovineko/docusaurus-plugin-sponsor",
+      {
+        sponsorConfigPath: "./sponsor.json",
+      },
+    ],
+  ],
+
   presets: [
     [
       "classic",
@@ -111,6 +120,11 @@ const config: Config = {
           position: "left",
           sidebarId: "docsSidebar",
           type: "docSidebar",
+        },
+        {
+          label: "Sponsor ❤️",
+          position: "right",
+          to: "/sponsor",
         },
         {
           href: "https://github.com/ovineko/ovineko",

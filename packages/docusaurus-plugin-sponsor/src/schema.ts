@@ -53,6 +53,66 @@ const linkPlatform = Type.Object({
   url: Type.String({ format: "uri" }),
 });
 
+const liberapayPlatform = Type.Object({
+  label: Type.Optional(Type.String()),
+  type: Type.Literal("liberapay"),
+  username: Type.String(),
+});
+
+const thanksDevPlatform = Type.Object({
+  label: Type.Optional(Type.String()),
+  type: Type.Literal("thanks-dev"),
+  username: Type.String(),
+});
+
+const polarPlatform = Type.Object({
+  label: Type.Optional(Type.String()),
+  type: Type.Literal("polar"),
+  username: Type.String(),
+});
+
+const boostyPlatform = Type.Object({
+  label: Type.Optional(Type.String()),
+  type: Type.Literal("boosty"),
+  username: Type.String(),
+});
+
+const tipeeePlatform = Type.Object({
+  label: Type.Optional(Type.String()),
+  type: Type.Literal("tipeee"),
+  username: Type.String(),
+});
+
+const subscribestarPlatform = Type.Object({
+  label: Type.Optional(Type.String()),
+  type: Type.Literal("subscribestar"),
+  username: Type.String(),
+});
+
+const paypalPlatform = Type.Object({
+  label: Type.Optional(Type.String()),
+  type: Type.Literal("paypal"),
+  url: Type.String({ format: "uri" }),
+});
+
+const stripePlatform = Type.Object({
+  label: Type.Optional(Type.String()),
+  type: Type.Literal("stripe"),
+  url: Type.String({ format: "uri" }),
+});
+
+const donorboxPlatform = Type.Object({
+  label: Type.Optional(Type.String()),
+  type: Type.Literal("donorbox"),
+  url: Type.String({ format: "uri" }),
+});
+
+const nowpaymentsPlatform = Type.Object({
+  label: Type.Optional(Type.String()),
+  type: Type.Literal("nowpayments"),
+  url: Type.String({ format: "uri" }),
+});
+
 const platformSchema = Type.Union([
   githubSponsorsPlatform,
   patreonPlatform,
@@ -61,6 +121,16 @@ const platformSchema = Type.Union([
   openCollectivePlatform,
   cryptoPlatform,
   linkPlatform,
+  liberapayPlatform,
+  thanksDevPlatform,
+  polarPlatform,
+  boostyPlatform,
+  tipeeePlatform,
+  subscribestarPlatform,
+  paypalPlatform,
+  stripePlatform,
+  donorboxPlatform,
+  nowpaymentsPlatform,
 ]);
 
 export const sponsorConfigSchema = Type.Object({

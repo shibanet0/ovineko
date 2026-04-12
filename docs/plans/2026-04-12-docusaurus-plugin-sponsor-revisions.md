@@ -100,16 +100,16 @@ Add platforms from revise.txt that are not yet supported.
 - donorbox: any donorbox campaign URL
 - nowpayments: any NOWPayments invoice URL
 
-- [ ] add 6 username-based platform schemas to `src/schema.ts` (liberapay, thanks-dev, polar, boosty, tipeee, subscribestar)
-- [ ] add 4 url-based platform schemas to `src/schema.ts` (paypal, stripe, donorbox, nowpayments) — each has `{ type, url: https?:// validated string, label? }`
-- [ ] add all 10 to the TypeBox discriminated union in `platformSchema`
-- [ ] extend `PLATFORM_EMOJI` map in `src/theme/SponsorPage/index.tsx` with appropriate emoji for new platforms
-- [ ] extend `getPlatformLabel()` names map with human-readable names for new username-based platforms
-- [ ] extend `getPlatformUrl()` switch with URL templates for new username-based platforms
-- [ ] update `PlatformCard` render logic — url-based new platforms (paypal, stripe, donorbox, nowpayments) should render like `link` type (show URL as clickable link)
-- [ ] write tests for new platform schema validation (valid + invalid cases for each type)
-- [ ] write component tests for new platform cards (URL generation, rendering)
-- [ ] run tests — must pass before task 4
+- [x] add 6 username-based platform schemas to `src/schema.ts` (liberapay, thanks-dev, polar, boosty, tipeee, subscribestar)
+- [x] add 4 url-based platform schemas to `src/schema.ts` (paypal, stripe, donorbox, nowpayments) — each has `{ type, url: https?:// validated string, label? }`
+- [x] add all 10 to the TypeBox discriminated union in `platformSchema`
+- [x] extend `PLATFORM_EMOJI` map in `src/theme/SponsorPage/index.tsx` with appropriate emoji for new platforms
+- [x] extend `getPlatformLabel()` names map with human-readable names for new username-based platforms
+- [x] extend `getPlatformUrl()` switch with URL templates for new username-based platforms
+- [x] update `PlatformCard` render logic — url-based new platforms (paypal, stripe, donorbox, nowpayments) should render like `link` type (show URL as clickable link)
+- [x] write tests for new platform schema validation (valid + invalid cases for each type)
+- [x] write component tests for new platform cards (URL generation, rendering)
+- [x] run tests — must pass before task 4
 
 ### Task 4: Add QR code modal for crypto wallets
 

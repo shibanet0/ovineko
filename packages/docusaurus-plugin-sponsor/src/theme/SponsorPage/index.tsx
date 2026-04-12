@@ -13,13 +13,23 @@ interface SponsorPageProps {
 }
 
 const PLATFORM_EMOJI: Record<string, string> = {
+  boosty: "\uD83D\uDE80",
   "buy-me-a-coffee": "\u2615",
   crypto: "\uD83E\uDE99",
+  donorbox: "\uD83C\uDF81",
   "github-sponsors": "\u2764\uFE0F",
   "ko-fi": "\u2615",
+  liberapay: "\uD83C\uDF1F",
   link: "\uD83D\uDD17",
+  nowpayments: "\uD83E\uDE99",
   "open-collective": "\uD83C\uDF10",
   patreon: "\uD83C\uDFC6",
+  paypal: "\uD83D\uDCB3",
+  polar: "\u2744\uFE0F",
+  stripe: "\uD83D\uDCB3",
+  subscribestar: "\u2B50",
+  "thanks-dev": "\uD83D\uDE4F",
+  tipeee: "\uD83C\uDF89",
 };
 
 export default function SponsorPage({ config }: SponsorPageProps): React.JSX.Element {
@@ -88,19 +98,39 @@ function getPlatformLabel(platform: Platform): string {
     return platform.title;
   }
   const names: Record<string, string> = {
+    boosty: "Boosty",
     "buy-me-a-coffee": "Buy Me a Coffee",
+    donorbox: "Donorbox",
     "github-sponsors": "GitHub Sponsors",
     "ko-fi": "Ko-fi",
+    liberapay: "Liberapay",
+    nowpayments: "NOWPayments",
     "open-collective": "Open Collective",
     patreon: "Patreon",
+    paypal: "PayPal",
+    polar: "Polar",
+    stripe: "Stripe",
+    subscribestar: "SubscribeStar",
+    "thanks-dev": "thanks.dev",
+    tipeee: "Tipeee",
   };
   return names[platform.type] ?? platform.type;
 }
 
 function getPlatformUrl(platform: Platform): string | undefined {
   switch (platform.type) {
+    case "boosty": {
+      return `https://boosty.to/${platform.username}`;
+    }
     case "buy-me-a-coffee": {
       return `https://www.buymeacoffee.com/${platform.username}`;
+    }
+    case "donorbox":
+    case "link":
+    case "nowpayments":
+    case "paypal":
+    case "stripe": {
+      return platform.url;
     }
     case "github-sponsors": {
       return `https://github.com/sponsors/${platform.username}`;
@@ -108,11 +138,26 @@ function getPlatformUrl(platform: Platform): string | undefined {
     case "ko-fi": {
       return `https://ko-fi.com/${platform.username}`;
     }
+    case "liberapay": {
+      return `https://liberapay.com/${platform.username}`;
+    }
     case "open-collective": {
       return `https://opencollective.com/${platform.slug}`;
     }
     case "patreon": {
       return `https://www.patreon.com/${platform.username}`;
+    }
+    case "polar": {
+      return `https://polar.sh/${platform.username}`;
+    }
+    case "subscribestar": {
+      return `https://subscribestar.com/${platform.username}`;
+    }
+    case "thanks-dev": {
+      return `https://thanks.dev/${platform.username}`;
+    }
+    case "tipeee": {
+      return `https://tipeee.com/${platform.username}`;
     }
     default: {
       return undefined;
@@ -137,9 +182,13 @@ function PlatformCard({ platform }: { platform: Platform }) {
             <span className={styles.address}>{platform.address}</span>
             <CopyButton text={platform.address} />
           </>
-        ) : platform.type === "link" ? (
-          <a className={styles.link} href={platform.url} rel="noopener noreferrer" target="_blank">
-            {platform.url}
+        ) : platform.type === "link" ||
+          platform.type === "paypal" ||
+          platform.type === "stripe" ||
+          platform.type === "donorbox" ||
+          platform.type === "nowpayments" ? (
+          <a className={styles.link} href={url} rel="noopener noreferrer" target="_blank">
+            {url}
           </a>
         ) : url ? (
           <a className={styles.link} href={url} rel="noopener noreferrer" target="_blank">

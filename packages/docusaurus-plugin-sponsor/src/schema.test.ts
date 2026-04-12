@@ -121,4 +121,114 @@ describe("sponsorConfigSchema", () => {
 
     expect(Value.Check(sponsorConfigSchema, config)).toBe(false);
   });
+
+  describe("username-based platforms", () => {
+    const usernamePlatforms = [
+      "liberapay",
+      "thanks-dev",
+      "polar",
+      "boosty",
+      "tipeee",
+      "subscribestar",
+    ] as const;
+
+    for (const type of usernamePlatforms) {
+      it(`accepts valid ${type} platform`, () => {
+        const config = {
+          platforms: [{ type, username: "user1" }],
+          version: "1",
+        };
+        expect(Value.Check(sponsorConfigSchema, config)).toBe(true);
+      });
+
+      it(`accepts ${type} platform with label`, () => {
+        const config = {
+          platforms: [{ label: "Custom Label", type, username: "user1" }],
+          version: "1",
+        };
+        expect(Value.Check(sponsorConfigSchema, config)).toBe(true);
+      });
+
+      it(`rejects ${type} platform without username`, () => {
+        const config = {
+          platforms: [{ type }],
+          version: "1",
+        };
+        expect(Value.Check(sponsorConfigSchema, config)).toBe(false);
+      });
+    }
+  });
+
+  describe("url-based platforms", () => {
+    const urlPlatforms = ["paypal", "stripe", "donorbox", "nowpayments"] as const;
+
+    for (const type of urlPlatforms) {
+      it(`accepts valid ${type} platform`, () => {
+        const config = {
+          platforms: [{ type, url: "https://example.com/donate" }],
+          version: "1",
+        };
+        expect(Value.Check(sponsorConfigSchema, config)).toBe(true);
+      });
+
+      it(`accepts ${type} platform with label`, () => {
+        const config = {
+          platforms: [{ label: "Donate", type, url: "https://example.com/donate" }],
+          version: "1",
+        };
+        expect(Value.Check(sponsorConfigSchema, config)).toBe(true);
+      });
+
+      it(`rejects ${type} platform without url`, () => {
+        const config = {
+          platforms: [{ type }],
+          version: "1",
+        };
+        expect(Value.Check(sponsorConfigSchema, config)).toBe(false);
+      });
+
+      it(`rejects ${type} platform with invalid url`, () => {
+        const config = {
+          platforms: [{ type, url: "not-a-url" }],
+          version: "1",
+        };
+        expect(Value.Check(sponsorConfigSchema, config)).toBe(false);
+      });
+
+      it(`rejects ${type} platform with javascript: url`, () => {
+        const config = {
+          // eslint-disable-next-line sonarjs/code-eval -- testing that dangerous URLs are rejected
+          platforms: [{ type, url: "javascript:alert(1)" }],
+          version: "1",
+        };
+        expect(Value.Check(sponsorConfigSchema, config)).toBe(false);
+      });
+    }
+  });
+
+  it("accepts a config with all 17 platform types", () => {
+    const config = {
+      platforms: [
+        { type: "github-sponsors", username: "user1" },
+        { type: "patreon", username: "user1" },
+        { type: "ko-fi", username: "user1" },
+        { type: "buy-me-a-coffee", username: "user1" },
+        { slug: "proj", type: "open-collective" },
+        { address: "0x123", network: "ETH", type: "crypto" },
+        { title: "Donate", type: "link", url: "https://example.com" },
+        { type: "liberapay", username: "user1" },
+        { type: "thanks-dev", username: "user1" },
+        { type: "polar", username: "user1" },
+        { type: "boosty", username: "user1" },
+        { type: "tipeee", username: "user1" },
+        { type: "subscribestar", username: "user1" },
+        { type: "paypal", url: "https://paypal.me/user1" },
+        { type: "stripe", url: "https://buy.stripe.com/test" },
+        { type: "donorbox", url: "https://donorbox.org/campaign" },
+        { type: "nowpayments", url: "https://nowpayments.io/payment/test" },
+      ],
+      version: "1",
+    };
+    expect(Value.Check(sponsorConfigSchema, config)).toBe(true);
+  });
 });

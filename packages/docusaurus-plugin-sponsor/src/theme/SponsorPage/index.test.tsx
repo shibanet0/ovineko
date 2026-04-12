@@ -135,6 +135,57 @@ describe("SponsorPage", () => {
     }
   });
 
+  describe("new username-based platforms", () => {
+    const platforms = [
+      { expected: "https://liberapay.com/user1", label: "Liberapay", type: "liberapay" },
+      { expected: "https://thanks.dev/user1", label: "thanks.dev", type: "thanks-dev" },
+      { expected: "https://polar.sh/user1", label: "Polar", type: "polar" },
+      { expected: "https://boosty.to/user1", label: "Boosty", type: "boosty" },
+      { expected: "https://tipeee.com/user1", label: "Tipeee", type: "tipeee" },
+      {
+        expected: "https://subscribestar.com/user1",
+        label: "SubscribeStar",
+        type: "subscribestar",
+      },
+    ] as const;
+
+    for (const { expected, label, type } of platforms) {
+      it(`renders ${type} card with correct URL`, () => {
+        const config: SponsorConfig = {
+          platforms: [{ type, username: "user1" }],
+          version: "1",
+        };
+        render(<SponsorPage config={config} />);
+        expect(screen.getByText(label)).toBeInTheDocument();
+        const link = screen.getByText(`Visit ${label}`);
+        expect(link).toHaveAttribute("href", expected);
+      });
+    }
+  });
+
+  describe("new url-based platforms", () => {
+    const platforms = [
+      { label: "PayPal", type: "paypal", url: "https://paypal.me/user1" },
+      { label: "Stripe", type: "stripe", url: "https://buy.stripe.com/test" },
+      { label: "Donorbox", type: "donorbox", url: "https://donorbox.org/campaign" },
+      { label: "NOWPayments", type: "nowpayments", url: "https://nowpayments.io/payment/test" },
+    ] as const;
+
+    for (const { label, type, url } of platforms) {
+      it(`renders ${type} card with URL as clickable link`, () => {
+        const config: SponsorConfig = {
+          platforms: [{ type, url }],
+          version: "1",
+        };
+        render(<SponsorPage config={config} />);
+        expect(screen.getByText(label)).toBeInTheDocument();
+        const link = screen.getByText(url);
+        expect(link).toHaveAttribute("href", url);
+        expect(link).toHaveAttribute("target", "_blank");
+      });
+    }
+  });
+
   it("copy button handles clipboard failure gracefully", async () => {
     const writeText = vi.fn().mockRejectedValue(new Error("Permission denied"));
     const originalClipboard = Object.getOwnPropertyDescriptor(navigator, "clipboard");

@@ -46,13 +46,13 @@
 
 ### Task 1: Обновить `package.json` пакета
 
-- [ ] Установить `"private": true`, `"version": "0.0.1"`, `"description"`, удалить `"main": "index.js"`
-- [ ] Добавить `"exports"` для `.`, `./theme/SponsorPage`, `./sponsor.schema.json`
-- [ ] Добавить `"bin": { "ovineko-sponsor": "./dist/cli.js" }` (заглушка)
-- [ ] Добавить `"scripts"`: `build`, `test`, `test:watch`, `test:coverage`, `prepublishOnly`
-- [ ] Добавить `"peerDependencies"`: `@docusaurus/core: "^3"`, `react: "^19"`
-- [ ] Добавить `"devDependencies"`: `@ovineko/datamitsu-config workspace:*`, `@shibanet0/datamitsu-config`, `@docusaurus/types@3.10.0`, `react@19.0.4`, `tsup@8.5.1`, `vitest@4.0.18`, `@vitejs/plugin-react`, `valibot@1.2.0`, `@testing-library/react`, `@testing-library/jest-dom`
-- [ ] Добавить `"dependencies"`: `valibot@1.2.0`
+- [x] Установить `"private": true`, `"version": "0.0.1"`, `"description"`, удалить `"main": "index.js"`
+- [x] Добавить `"exports"` для `.`, `./theme/SponsorPage`, `./sponsor.schema.json`
+- [x] Добавить `"bin": { "ovineko-sponsor": "./dist/cli.js" }` (заглушка)
+- [x] Добавить `"scripts"`: `build`, `test`, `test:watch`, `test:coverage`, `prepublishOnly`
+- [x] Добавить `"peerDependencies"`: `@docusaurus/core: "^3"`, `react: "^19"`
+- [x] Добавить `"devDependencies"`: `@ovineko/datamitsu-config workspace:*`, `@shibanet0/datamitsu-config`, `@docusaurus/types@3.10.0`, `react@19.0.4`, `tsup@8.5.1`, `vitest@4.0.18`, `@vitejs/plugin-react`, `valibot@1.2.0`, `@testing-library/react`, `@testing-library/jest-dom`
+- [x] Добавить `"dependencies"`: `valibot@1.2.0`
 
 ### Task 2: Настроить сборку и TypeScript
 

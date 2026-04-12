@@ -1,14 +1,72 @@
 {
   "name": "@ovineko/docusaurus-plugin-sponsor",
-  "version": "0.0.0",
-  "description": "",
-  "keywords": [],
+  "version": "0.0.1",
+  "private": true,
+  "description": "Docusaurus plugin that renders a /sponsor page from a sponsor.json config file",
+  "keywords": [
+    "docusaurus",
+    "docusaurus-plugin",
+    "sponsor",
+    "crypto",
+    "donations"
+  ],
+  "homepage": "https://github.com/ovineko/ovineko/tree/main/packages/docusaurus-plugin-sponsor",
+  "bugs": {
+    "url": "https://github.com/ovineko/ovineko/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ovineko/ovineko.git",
+    "directory": "packages/docusaurus-plugin-sponsor"
+  },
   "license": "MIT",
   "author": "Alexander Svinarev <shibanet0@gmail.com> (shibanet0.com)",
   "type": "module",
-  "main": "index.js",
-  "scripts": {},
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./theme/SponsorPage": {
+      "types": "./dist/theme/SponsorPage/index.d.ts",
+      "default": "./dist/theme/SponsorPage/index.js"
+    },
+    "./sponsor.schema.json": "./src/sponsor.schema.json"
+  },
+  "bin": {
+    "ovineko-sponsor": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "src/sponsor.schema.json",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "prepublishOnly": "pnpm build",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "valibot": "1"
+  },
   "devDependencies": {
-    "@shibanet0/datamitsu-config": "0.0.3-alpha-26"
+    "@docusaurus/types": "3.10.0",
+    "@ovineko/datamitsu-config": "workspace:*",
+    "@shibanet0/datamitsu-config": "0.0.3-alpha-26",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.2",
+    "@types/react": "19.2.10",
+    "@vitejs/plugin-react": "5.1.3",
+    "@vitest/coverage-v8": "4.0.18",
+    "happy-dom": "20.7.0",
+    "react": "19",
+    "tsup": "8.5.1",
+    "vitest": "4.0.18"
+  },
+  "peerDependencies": {
+    "@docusaurus/core": "^3",
+    "react": "^19"
   }
 }

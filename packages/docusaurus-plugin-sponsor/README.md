@@ -58,10 +58,6 @@ Create `sponsor.json` in your site root:
 }
 ```
 
-## Documentation
-
-Full documentation: [ovineko.com/docs/packages/docusaurus-plugin-sponsor](https://ovineko.com/docs/packages/docusaurus-plugin-sponsor)
-
 ## License
 
 MIT

@@ -96,7 +96,7 @@
             "additionalProperties": false,
             "properties": {
               "type": { "type": "string", "enum": ["link"] },
-              "url": { "type": "string", "format": "uri" },
+              "url": { "type": "string", "format": "uri", "pattern": "^https?://" },
               "title": { "type": "string" },
               "label": { "type": "string" }
             }

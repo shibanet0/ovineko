@@ -41,7 +41,7 @@ const linkPlatform = v.object({
   label: v.optional(v.string()),
   title: v.string(),
   type: v.literal("link"),
-  url: v.pipe(v.string(), v.url()),
+  url: v.pipe(v.string(), v.url(), v.regex(/^https?:\/\//, "URL must use http or https protocol")),
 });
 
 const platformSchema = v.variant("type", [

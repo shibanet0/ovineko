@@ -111,4 +111,25 @@ describe("sponsorConfigSchema", () => {
     const result = v.safeParse(sponsorConfigSchema, config);
     expect(result.success).toBe(false);
   });
+
+  it("rejects link platform with javascript: URL", () => {
+    const config = {
+      // eslint-disable-next-line sonarjs/code-eval -- testing that dangerous URLs are rejected
+      platforms: [{ title: "Test", type: "link", url: "javascript:alert(1)" }],
+      version: "1",
+    };
+
+    const result = v.safeParse(sponsorConfigSchema, config);
+    expect(result.success).toBe(false);
+  });
+
+  it("rejects link platform with data: URL", () => {
+    const config = {
+      platforms: [{ title: "Test", type: "link", url: "data:text/html,<script>alert(1)</script>" }],
+      version: "1",
+    };
+
+    const result = v.safeParse(sponsorConfigSchema, config);
+    expect(result.success).toBe(false);
+  });
 });

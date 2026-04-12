@@ -64,11 +64,11 @@
 
 ### Task 3: Типы и схема (`src/types.ts`, `src/schema.ts`, `src/sponsor.schema.json`)
 
-- [ ] Создать `src/types.ts`: union-тип `SponsorPlatform` (github-sponsors, patreon, ko-fi, buy-me-a-coffee, open-collective, crypto, link) + `SponsorConfig` + `PluginOptions`
-- [ ] Создать `src/schema.ts`: valibot-схема `sponsorConfigSchema` (object с `version: literal("1")`, `title: optional string`, `description: optional string`, `platforms: array(union([...]))`)
-- [ ] Создать `src/sponsor.schema.json`: JSON Schema draft-07, покрывающий все поля `SponsorConfig`
-- [ ] Написать `src/schema.test.ts` — тест валидного конфига (все типы платформ), теست невалидного (`version` не "1", неизвестный `type`, отсутствует `address` у crypto)
-- [ ] Запустить `pnpm test` — должны пройти
+- [x] Создать `src/types.ts`: union-тип `SponsorPlatform` (github-sponsors, patreon, ko-fi, buy-me-a-coffee, open-collective, crypto, link) + `SponsorConfig` + `PluginOptions`
+- [x] Создать `src/schema.ts`: valibot-схема `sponsorConfigSchema` (object с `version: literal("1")`, `title: optional string`, `description: optional string`, `platforms: array(union([...]))`)
+- [x] Создать `src/sponsor.schema.json`: JSON Schema draft-07, покрывающий все поля `SponsorConfig`
+- [x] Написать `src/schema.test.ts` — тест валидного конфига (все типы платформ), теست невалидного (`version` не "1", неизвестный `type`, отсутствует `address` у crypto)
+- [x] Запустить `pnpm test` — должны пройти
 
 ### Task 4: Docusaurus плагин (`src/index.ts`)
 

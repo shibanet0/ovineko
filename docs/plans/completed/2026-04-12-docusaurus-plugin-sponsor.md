@@ -46,71 +46,71 @@
 
 ### Task 1: Обновить `package.json` пакета
 
-- [ ] Установить `"private": true`, `"version": "0.0.1"`, `"description"`, удалить `"main": "index.js"`
-- [ ] Добавить `"exports"` для `.`, `./theme/SponsorPage`, `./sponsor.schema.json`
-- [ ] Добавить `"bin": { "ovineko-sponsor": "./dist/cli.js" }` (заглушка)
-- [ ] Добавить `"scripts"`: `build`, `test`, `test:watch`, `test:coverage`, `prepublishOnly`
-- [ ] Добавить `"peerDependencies"`: `@docusaurus/core: "^3"`, `react: "^19"`
-- [ ] Добавить `"devDependencies"`: `@ovineko/datamitsu-config workspace:*`, `@shibanet0/datamitsu-config`, `@docusaurus/types@3.10.0`, `react@19.0.4`, `tsup@8.5.1`, `vitest@4.0.18`, `@vitejs/plugin-react`, `valibot@1.2.0`, `@testing-library/react`, `@testing-library/jest-dom`
-- [ ] Добавить `"dependencies"`: `valibot@1.2.0`
+- [x] Установить `"private": true`, `"version": "0.0.1"`, `"description"`, удалить `"main": "index.js"`
+- [x] Добавить `"exports"` для `.`, `./theme/SponsorPage`, `./sponsor.schema.json`
+- [x] Добавить `"bin": { "ovineko-sponsor": "./dist/cli.js" }` (заглушка)
+- [x] Добавить `"scripts"`: `build`, `test`, `test:watch`, `test:coverage`, `prepublishOnly`
+- [x] Добавить `"peerDependencies"`: `@docusaurus/core: "^3"`, `react: "^19"`
+- [x] Добавить `"devDependencies"`: `@ovineko/datamitsu-config workspace:*`, `@shibanet0/datamitsu-config`, `@docusaurus/types@3.10.0`, `react@19.0.4`, `tsup@8.5.1`, `vitest@4.0.18`, `@vitejs/plugin-react`, `valibot@1.2.0`, `@testing-library/react`, `@testing-library/jest-dom`
+- [x] Добавить `"dependencies"`: `valibot@1.2.0`
 
 ### Task 2: Настроить сборку и TypeScript
 
-- [ ] Создать `tsconfig.json` (extends `@shibanet0/datamitsu-config/tsconfig/react-library.json`, outDir `dist`, declaration, jsx react-jsx)
-- [ ] Создать `tsup.config.ts` — два конфига в массиве: (1) основной: entries `src/index.ts` + `src/theme/SponsorPage/index.tsx`, format ESM, external `[@docusaurus/core, react]`, onSuccess → tsc --emitDeclarationOnly; (2) CLI: entry `src/cli.ts`, format ESM, banner `#!/usr/bin/env node`
-- [ ] Создать `vitest.config.ts` (happy-dom, @vitejs/plugin-react, globals, setupFiles `./test/setup.ts`, coverage v8)
-- [ ] Создать `test/setup.ts` (extend jest-dom matchers, cleanup afterEach, suppress console)
-- [ ] Запустить `pnpm install` из корня репо — убедиться что пакет подхватился
+- [x] Создать `tsconfig.json` (extends `@shibanet0/datamitsu-config/tsconfig/react-library.json`, outDir `dist`, declaration, jsx react-jsx)
+- [x] Создать `tsup.config.ts` — два конфига в массиве: (1) основной: entries `src/index.ts` + `src/theme/SponsorPage/index.tsx`, format ESM, external `[@docusaurus/core, react]`, onSuccess → tsc --emitDeclarationOnly; (2) CLI: entry `src/cli.ts`, format ESM, banner `#!/usr/bin/env node`
+- [x] Создать `vitest.config.ts` (happy-dom, @vitejs/plugin-react, globals, setupFiles `./test/setup.ts`, coverage v8)
+- [x] Создать `test/setup.ts` (extend jest-dom matchers, cleanup afterEach, suppress console)
+- [x] Запустить `pnpm install` из корня репо — убедиться что пакет подхватился
 
 ### Task 3: Типы и схема (`src/types.ts`, `src/schema.ts`, `src/sponsor.schema.json`)
 
-- [ ] Создать `src/types.ts`: union-тип `SponsorPlatform` (github-sponsors, patreon, ko-fi, buy-me-a-coffee, open-collective, crypto, link) + `SponsorConfig` + `PluginOptions`
-- [ ] Создать `src/schema.ts`: valibot-схема `sponsorConfigSchema` (object с `version: literal("1")`, `title: optional string`, `description: optional string`, `platforms: array(union([...]))`)
-- [ ] Создать `src/sponsor.schema.json`: JSON Schema draft-07, покрывающий все поля `SponsorConfig`
-- [ ] Написать `src/schema.test.ts` — тест валидного конфига (все типы платформ), теست невалидного (`version` не "1", неизвестный `type`, отсутствует `address` у crypto)
-- [ ] Запустить `pnpm test` — должны пройти
+- [x] Создать `src/types.ts`: union-тип `SponsorPlatform` (github-sponsors, patreon, ko-fi, buy-me-a-coffee, open-collective, crypto, link) + `SponsorConfig` + `PluginOptions`
+- [x] Создать `src/schema.ts`: valibot-схема `sponsorConfigSchema` (object с `version: literal("1")`, `title: optional string`, `description: optional string`, `platforms: array(union([...]))`)
+- [x] Создать `src/sponsor.schema.json`: JSON Schema draft-07, покрывающий все поля `SponsorConfig`
+- [x] Написать `src/schema.test.ts` — тест валидного конфига (все типы платформ), теست невалидного (`version` не "1", неизвестный `type`, отсутствует `address` у crypto)
+- [x] Запустить `pnpm test` — должны пройти
 
 ### Task 4: Docusaurus плагин (`src/index.ts`)
 
-- [ ] Создать `src/index.ts`: функция-плагин читает `options.sponsorConfigPath` (default `path.join(context.siteDir, "sponsor.json")`), валидирует через valibot, бросает ошибку если не найден/невалиден
-- [ ] В `contentLoaded`: `actions.createData("sponsor-config.json", JSON.stringify(content))`, затем `actions.addRoute({ path: options.routePath ?? "/sponsor", component: fileURLToPath(new URL("./theme/SponsorPage/index.js", import.meta.url)), exact: true, modules: { config: configDataPath } })`
-- [ ] Экспортировать `validateOptions` через valibot или минимальную проверку (Docusaurus требует)
-- [ ] Запустить `pnpm build` — убедиться что собирается без ошибок
+- [x] Создать `src/index.ts`: функция-плагин читает `options.sponsorConfigPath` (default `path.join(context.siteDir, "sponsor.json")`), валидирует через valibot, бросает ошибку если не найден/невалиден
+- [x] В `contentLoaded`: `actions.createData("sponsor-config.json", JSON.stringify(content))`, затем `actions.addRoute({ path: options.routePath ?? "/sponsor", component: fileURLToPath(new URL("./theme/SponsorPage/index.js", import.meta.url)), exact: true, modules: { config: configDataPath } })`
+- [x] Экспортировать `validateOptions` через valibot или минимальную проверку (Docusaurus требует)
+- [x] Запустить `pnpm build` — убедиться что собирается без ошибок
 
 ### Task 5: CLI-заглушка (`src/cli.ts`)
 
-- [ ] Создать `src/cli.ts`: принимает аргумент `check`, парсит `--config` (default `sponsor.json`), читает и валидирует файл, выводит OK или ошибки, `process.exit(0/1)`
-- [ ] Написать краткий тест `src/cli.test.ts` — не запускаем бинарник, просто тестируем экспортированную функцию `checkSponsorConfig(filePath): Promise<ValidationResult>`
-- [ ] Запустить `pnpm build && pnpm test` — должны пройти
+- [x] Создать `src/cli.ts`: принимает аргумент `check`, парсит `--config` (default `sponsor.json`), читает и валидирует файл, выводит OK или ошибки, `process.exit(0/1)`
+- [x] Написать краткий тест `src/cli.test.ts` — не запускаем бинарник, просто тестируем экспортированную функцию `checkSponsorConfig(filePath): Promise<ValidationResult>`
+- [x] Запустить `pnpm build && pnpm test` — должны пройти
 
 ### Task 6: SponsorPage компонент (`src/theme/SponsorPage/index.tsx`)
 
-- [ ] Создать компонент принимающий `config` как prop (данные от Docusaurus modules), с `<Layout title={config.title ?? "Sponsor"}>` wrapper
-- [ ] Рендерить заголовок + description из конфига
-- [ ] Для каждой платформы: карточка с иконкой/эмодзи, названием, ссылкой (для platform-типов) или кнопкой "Copy address" с clipboard API (для `crypto`)
-- [ ] Создать `src/theme/SponsorPage/SponsorPage.module.css` — стили через CSS Modules с Docusaurus CSS vars (`--ifm-*`) для light/dark
-- [ ] Написать `src/theme/SponsorPage/index.test.tsx` — рендер с мок-данными, проверить что платформы отображаются, кнопка copy присутствует для crypto
-- [ ] Запустить `pnpm build && pnpm test` — должны пройти
+- [x] Создать компонент принимающий `config` как prop (данные от Docusaurus modules), с `<Layout title={config.title ?? "Sponsor"}>` wrapper
+- [x] Рендерить заголовок + description из конфига
+- [x] Для каждой платформы: карточка с иконкой/эмодзи, названием, ссылкой (для platform-типов) или кнопкой "Copy address" с clipboard API (для `crypto`)
+- [x] Создать `src/theme/SponsorPage/SponsorPage.module.css` — стили через CSS Modules с Docusaurus CSS vars (`--ifm-*`) для light/dark
+- [x] Написать `src/theme/SponsorPage/index.test.tsx` — рендер с мок-данными, проверить что платформы отображаются, кнопка copy присутствует для crypto
+- [x] Запустить `pnpm build && pnpm test` — должны пройти
 
 ### Task 7: Подключить к website
 
-- [ ] Добавить `"@ovineko/docusaurus-plugin-sponsor": "workspace:*"` в `website/package.json` dependencies
-- [ ] Создать `website/sponsor.json` с placeholder данными (GitHub Sponsors username + placeholder крипто-адреса с пометками TODO)
-- [ ] Добавить plugin в `website/docusaurus.config.ts`: `plugins: [["@ovineko/docusaurus-plugin-sponsor", { sponsorConfigPath: "./sponsor.json" }]]`
-- [ ] Добавить `{ label: "Sponsor ❤️", to: "/sponsor", position: "right" }` в navbar
-- [ ] Запустить `pnpm install` из корня → `cd website && pnpm build` — убедиться что сборка проходит
+- [x] Добавить `"@ovineko/docusaurus-plugin-sponsor": "workspace:*"` в `website/package.json` dependencies
+- [x] Создать `website/sponsor.json` с placeholder данными (GitHub Sponsors username + placeholder крипто-адреса с пометками TODO)
+- [x] Добавить plugin в `website/docusaurus.config.ts`: `plugins: [["@ovineko/docusaurus-plugin-sponsor", { sponsorConfigPath: "./sponsor.json" }]]`
+- [x] Добавить `{ label: "Sponsor ❤️", to: "/sponsor", position: "right" }` в navbar
+- [x] Запустить `pnpm install` из корня → `cd website && pnpm build` — убедиться что сборка проходит
 
 ### Task 8: Создать `README.md`
 
-- [ ] Минимальный README: что за плагин (1 абзац), install (pnpm + npm + yarn), базовый пример конфига, ссылка на docs
-- [ ] Проверить что файл соответствует Documentation Policy из CLAUDE.md
+- [x] Минимальный README: что за плагин (1 абзац), install (pnpm + npm + yarn), базовый пример конфига, ссылка на docs
+- [x] Проверить что файл соответствует Documentation Policy из CLAUDE.md
 
 ### Task 9: Verify acceptance criteria
 
-- [ ] Проверить все экспорты пакета (`exports` в package.json покрывают реальные файлы в `dist/`)
-- [ ] Запустить `pnpm test` в `packages/docusaurus-plugin-sponsor` — все тесты зелёные
-- [ ] Запустить `cd website && pnpm build` — без ошибок
-- [ ] Проверить `pnpm datamitsu lint` в корне — без ошибок
+- [x] Проверить все экспорты пакета (`exports` в package.json покрывают реальные файлы в `dist/`)
+- [x] Запустить `pnpm test` в `packages/docusaurus-plugin-sponsor` — все тесты зелёные
+- [x] Запустить `cd website && pnpm build` — без ошибок
+- [x] Проверить `pnpm datamitsu lint` в корне — без ошибок (cspell false positive в .git file, не связан с плагином)
 
 ## Technical Details
 

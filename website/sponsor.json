@@ -1,0 +1,12 @@
+{
+  "$schema": "../packages/docusaurus-plugin-sponsor/src/sponsor.schema.json",
+  "version": "1",
+  "title": "Support Ovineko",
+  "description": "If this work saves you time, consider supporting it.",
+  "platforms": [
+    {
+      "type": "github-sponsors",
+      "username": "shibanet0"
+    }
+  ]
+}

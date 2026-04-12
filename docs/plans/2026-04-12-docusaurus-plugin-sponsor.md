@@ -85,12 +85,12 @@
 
 ### Task 6: SponsorPage компонент (`src/theme/SponsorPage/index.tsx`)
 
-- [ ] Создать компонент принимающий `config` как prop (данные от Docusaurus modules), с `<Layout title={config.title ?? "Sponsor"}>` wrapper
-- [ ] Рендерить заголовок + description из конфига
-- [ ] Для каждой платформы: карточка с иконкой/эмодзи, названием, ссылкой (для platform-типов) или кнопкой "Copy address" с clipboard API (для `crypto`)
-- [ ] Создать `src/theme/SponsorPage/SponsorPage.module.css` — стили через CSS Modules с Docusaurus CSS vars (`--ifm-*`) для light/dark
-- [ ] Написать `src/theme/SponsorPage/index.test.tsx` — рендер с мок-данными, проверить что платформы отображаются, кнопка copy присутствует для crypto
-- [ ] Запустить `pnpm build && pnpm test` — должны пройти
+- [x] Создать компонент принимающий `config` как prop (данные от Docusaurus modules), с `<Layout title={config.title ?? "Sponsor"}>` wrapper
+- [x] Рендерить заголовок + description из конфига
+- [x] Для каждой платформы: карточка с иконкой/эмодзи, названием, ссылкой (для platform-типов) или кнопкой "Copy address" с clipboard API (для `crypto`)
+- [x] Создать `src/theme/SponsorPage/SponsorPage.module.css` — стили через CSS Modules с Docusaurus CSS vars (`--ifm-*`) для light/dark
+- [x] Написать `src/theme/SponsorPage/index.test.tsx` — рендер с мок-данными, проверить что платформы отображаются, кнопка copy присутствует для crypto
+- [x] Запустить `pnpm build && pnpm test` — должны пройти
 
 ### Task 7: Подключить к website
 

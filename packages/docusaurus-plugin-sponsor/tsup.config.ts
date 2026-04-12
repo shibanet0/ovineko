@@ -8,7 +8,7 @@ export default tsup.defineConfig([
   {
     clean: true,
     entry: ["src/index.ts", "src/theme/SponsorPage/index.tsx"],
-    external: ["@docusaurus/core", "react", /^@docusaurus\//],
+    external: ["@docusaurus/core", "react", /^@docusaurus\//, /^@theme\//],
     format: "esm",
     async onSuccess() {
       await execAsync("rm -f tsconfig.tsbuildinfo && pnpm exec tsc --emitDeclarationOnly");

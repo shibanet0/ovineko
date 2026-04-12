@@ -104,8 +104,8 @@
 }
 
 .copyButton:hover {
-  background: var(--ifm-color-primary);
-  color: var(--ifm-color-primary-contrast-foreground, #fff);
+  background: var(--ifm-color-emphasis-200);
+  color: var(--ifm-color-primary);
 }
 
 .link {

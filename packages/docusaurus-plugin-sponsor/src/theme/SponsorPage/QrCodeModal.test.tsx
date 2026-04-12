@@ -1,6 +1,6 @@
 /* eslint-disable react-perf/jsx-no-new-function-as-prop */
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { QrCodeModal } from "./QrCodeModal.js";
 
@@ -15,6 +15,10 @@ vi.mock("qrcode", () => ({
 }));
 
 describe("QrCodeModal", () => {
+  afterEach(() => {
+    vi.clearAllMocks();
+  });
+
   it("renders a canvas and close button", () => {
     render(<QrCodeModal address="bc1q0000000000000000000000000000000" onClose={() => {}} />);
     expect(document.querySelector("canvas")).toBeInTheDocument();

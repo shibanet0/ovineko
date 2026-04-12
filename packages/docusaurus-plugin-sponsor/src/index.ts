@@ -14,6 +14,7 @@ import { sponsorConfigSchema } from "./schema.js";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const pluginOptionsSchema = Type.Object({
+  id: Type.Optional(Type.String()),
   routePath: Type.Optional(Type.String()),
   sponsorConfigPath: Type.Optional(Type.String()),
 });
@@ -81,13 +82,13 @@ export function validateOptions({
 }: {
   options: Record<string, unknown>;
 }): PluginOptions & { id: string } {
-  const id = (options.id as string) ?? "default";
   if (!Value.Check(pluginOptionsSchema, options)) {
     const errors = [...Value.Errors(pluginOptionsSchema, options)];
     throw new Error(`Invalid plugin options: ${errors.map((e) => e.message).join(", ")}`);
   }
+  const validated = options as Static<typeof pluginOptionsSchema>;
   return {
-    ...(options as Static<typeof pluginOptionsSchema>),
-    id,
+    ...validated,
+    id: validated.id ?? "default",
   };
 }

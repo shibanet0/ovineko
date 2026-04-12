@@ -137,6 +137,8 @@ describe("SponsorPage", () => {
     } finally {
       if (originalClipboard) {
         Object.defineProperty(navigator, "clipboard", originalClipboard);
+      } else {
+        Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined });
       }
     }
   });
@@ -233,6 +235,8 @@ describe("SponsorPage", () => {
     } finally {
       if (originalClipboard) {
         Object.defineProperty(navigator, "clipboard", originalClipboard);
+      } else {
+        Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined });
       }
     }
   });

@@ -70,23 +70,32 @@ Create `sponsor.json` in your site root:
 
 These platforms use a `username` field to generate the profile URL automatically.
 
-| Type              | URL Pattern                              |
-| ----------------- | ---------------------------------------- |
-| `github-sponsors` | `https://github.com/sponsors/{username}` |
-| `patreon`         | `https://patreon.com/{username}`         |
-| `ko-fi`           | `https://ko-fi.com/{username}`           |
-| `buy-me-a-coffee` | `https://buymeacoffee.com/{username}`    |
-| `open-collective` | `https://opencollective.com/{username}`  |
-| `liberapay`       | `https://liberapay.com/{username}`       |
-| `thanks-dev`      | `https://thanks.dev/{username}`          |
-| `polar`           | `https://polar.sh/{username}`            |
-| `boosty`          | `https://boosty.to/{username}`           |
-| `tipeee`          | `https://tipeee.com/{username}`          |
-| `subscribestar`   | `https://subscribestar.com/{username}`   |
+| Type              | URL Pattern                               |
+| ----------------- | ----------------------------------------- |
+| `github-sponsors` | `https://github.com/sponsors/{username}`  |
+| `patreon`         | `https://www.patreon.com/{username}`      |
+| `ko-fi`           | `https://ko-fi.com/{username}`            |
+| `buy-me-a-coffee` | `https://www.buymeacoffee.com/{username}` |
+| `open-collective` | `https://opencollective.com/{slug}`       |
+| `liberapay`       | `https://liberapay.com/{username}`        |
+| `thanks-dev`      | `https://thanks.dev/{username}`           |
+| `polar`           | `https://polar.sh/{username}`             |
+| `boosty`          | `https://boosty.to/{username}`            |
+| `tipeee`          | `https://tipeee.com/{username}`           |
+| `subscribestar`   | `https://subscribestar.com/{username}`    |
 
 ```json
 { "type": "ko-fi", "username": "your-username" }
 ```
+
+:::note
+`open-collective` uses a `slug` field instead of `username`:
+
+```json
+{ "type": "open-collective", "slug": "your-project" }
+```
+
+:::
 
 ### URL-based platforms
 

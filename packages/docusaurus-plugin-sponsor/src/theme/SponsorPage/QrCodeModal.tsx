@@ -44,6 +44,8 @@ export function QrCodeModal({ address, onClose }: QrCodeModalProps): React.JSX.E
   return (
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- dialog overlay click-to-close is standard modal UX
     <div
+      aria-label="QR code"
+      aria-modal="true"
       className={styles.modalOverlay}
       onClick={handleOverlayClick}
       onKeyDown={handleKeyDown}

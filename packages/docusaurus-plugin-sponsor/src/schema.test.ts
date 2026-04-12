@@ -203,6 +203,14 @@ describe("sponsorConfigSchema", () => {
         };
         expect(Value.Check(sponsorConfigSchema, config)).toBe(false);
       });
+
+      it(`rejects ${type} platform with data: url`, () => {
+        const config = {
+          platforms: [{ type, url: "data:text/html,<script>alert(1)</script>" }],
+          version: "1",
+        };
+        expect(Value.Check(sponsorConfigSchema, config)).toBe(false);
+      });
     }
   });
 

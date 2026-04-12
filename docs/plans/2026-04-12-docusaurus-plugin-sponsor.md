@@ -79,9 +79,9 @@
 
 ### Task 5: CLI-заглушка (`src/cli.ts`)
 
-- [ ] Создать `src/cli.ts`: принимает аргумент `check`, парсит `--config` (default `sponsor.json`), читает и валидирует файл, выводит OK или ошибки, `process.exit(0/1)`
-- [ ] Написать краткий тест `src/cli.test.ts` — не запускаем бинарник, просто тестируем экспортированную функцию `checkSponsorConfig(filePath): Promise<ValidationResult>`
-- [ ] Запустить `pnpm build && pnpm test` — должны пройти
+- [x] Создать `src/cli.ts`: принимает аргумент `check`, парсит `--config` (default `sponsor.json`), читает и валидирует файл, выводит OK или ошибки, `process.exit(0/1)`
+- [x] Написать краткий тест `src/cli.test.ts` — не запускаем бинарник, просто тестируем экспортированную функцию `checkSponsorConfig(filePath): Promise<ValidationResult>`
+- [x] Запустить `pnpm build && pnpm test` — должны пройти
 
 ### Task 6: SponsorPage компонент (`src/theme/SponsorPage/index.tsx`)
 

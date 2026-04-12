@@ -111,19 +111,51 @@ describe("SponsorPage", () => {
     expect(screen.getByText("Ethereum")).toBeInTheDocument();
   });
 
-  it("copy button calls clipboard API", async () => {
+  it("copy button calls clipboard API and shows copied state", async () => {
     const writeText = vi.fn().mockResolvedValue();
+    const originalClipboard = Object.getOwnPropertyDescriptor(navigator, "clipboard");
     Object.defineProperty(navigator, "clipboard", {
       configurable: true,
       value: { writeText },
     });
 
-    render(<SponsorPage config={fullConfig} />);
-    const copyButton = screen.getByText("Copy address");
-    fireEvent.click(copyButton);
+    try {
+      render(<SponsorPage config={fullConfig} />);
+      const copyButton = screen.getByText("Copy address");
+      fireEvent.click(copyButton);
 
-    await waitFor(() => {
-      expect(writeText).toHaveBeenCalledWith("bc1q0000000000000000000000000000000");
+      await waitFor(() => {
+        expect(writeText).toHaveBeenCalledWith("bc1q0000000000000000000000000000000");
+      });
+      expect(screen.getByText("Copied!")).toBeInTheDocument();
+    } finally {
+      if (originalClipboard) {
+        Object.defineProperty(navigator, "clipboard", originalClipboard);
+      }
+    }
+  });
+
+  it("copy button handles clipboard failure gracefully", async () => {
+    const writeText = vi.fn().mockRejectedValue(new Error("Permission denied"));
+    const originalClipboard = Object.getOwnPropertyDescriptor(navigator, "clipboard");
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
     });
+
+    try {
+      render(<SponsorPage config={fullConfig} />);
+      const copyButton = screen.getByText("Copy address");
+      fireEvent.click(copyButton);
+
+      await waitFor(() => {
+        expect(writeText).toHaveBeenCalled();
+      });
+      expect(screen.getByText("Copy address")).toBeInTheDocument();
+    } finally {
+      if (originalClipboard) {
+        Object.defineProperty(navigator, "clipboard", originalClipboard);
+      }
+    }
   });
 });

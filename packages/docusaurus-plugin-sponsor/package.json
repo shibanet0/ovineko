@@ -65,7 +65,7 @@
     "@vitest/coverage-v8": "4.0.18",
     "happy-dom": "20.7.0",
     "react": "19",
-    "react-dom": "19",
+    "react-dom": "19.0.4",
     "tsup": "8.5.1",
     "vitest": "4.0.18"
   },

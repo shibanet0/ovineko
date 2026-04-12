@@ -18,7 +18,7 @@ export default function pluginSponsor(
   context: LoadContext,
   options: PluginOptions,
 ): Plugin<SponsorConfig> {
-  const configPath = options.sponsorConfigPath ?? path.join(context.siteDir, "sponsor.json");
+  const configPath = path.resolve(context.siteDir, options.sponsorConfigPath ?? "sponsor.json");
 
   return {
     async contentLoaded({ actions, content }) {

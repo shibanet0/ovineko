@@ -48,8 +48,12 @@ async function main(): Promise<void> {
   }
 
   const configIdx = args.indexOf("--config");
-  const configFlag = configIdx === -1 ? undefined : args[configIdx + 1];
-  const configPath = configFlag ?? "sponsor.json";
+  const configArg = configIdx === -1 ? undefined : args[configIdx + 1];
+  if (configIdx !== -1 && (!configArg || configArg.startsWith("--"))) {
+    console.error("Error: --config requires a file path argument");
+    process.exit(1);
+  }
+  const configPath = configArg ?? "sponsor.json";
 
   const result = await checkSponsorConfig(configPath);
 

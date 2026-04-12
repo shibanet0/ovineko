@@ -12,29 +12,14 @@ interface SponsorPageProps {
   config: SponsorConfig;
 }
 
-const PLATFORM_META: Record<string, { emoji: string; getUrl?: (p: never) => string }> = {
-  "buy-me-a-coffee": {
-    emoji: "\u2615",
-    getUrl: (p: { username: string }) => `https://www.buymeacoffee.com/${p.username}`,
-  },
-  crypto: { emoji: "\uD83E\uDE99" },
-  "github-sponsors": {
-    emoji: "\u2764\uFE0F",
-    getUrl: (p: { username: string }) => `https://github.com/sponsors/${p.username}`,
-  },
-  "ko-fi": {
-    emoji: "\u2615",
-    getUrl: (p: { username: string }) => `https://ko-fi.com/${p.username}`,
-  },
-  link: { emoji: "\uD83D\uDD17" },
-  "open-collective": {
-    emoji: "\uD83C\uDF10",
-    getUrl: (p: { slug: string }) => `https://opencollective.com/${p.slug}`,
-  },
-  patreon: {
-    emoji: "\uD83C\uDFC6",
-    getUrl: (p: { username: string }) => `https://www.patreon.com/${p.username}`,
-  },
+const PLATFORM_EMOJI: Record<string, string> = {
+  "buy-me-a-coffee": "\u2615",
+  crypto: "\uD83E\uDE99",
+  "github-sponsors": "\u2764\uFE0F",
+  "ko-fi": "\u2615",
+  link: "\uD83D\uDD17",
+  "open-collective": "\uD83C\uDF10",
+  patreon: "\uD83C\uDFC6",
 };
 
 export default function SponsorPage({ config }: SponsorPageProps): React.JSX.Element {
@@ -61,11 +46,15 @@ function CopyButton({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
-    await navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => {
-      setCopied(false);
-    }, 2000);
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => {
+        setCopied(false);
+      }, 2000);
+    } catch {
+      // Clipboard API unavailable (non-HTTPS, permissions denied, etc.)
+    }
   };
 
   return (
@@ -95,10 +84,33 @@ function getPlatformLabel(platform: Platform): string {
   return names[platform.type] ?? platform.type;
 }
 
+function getPlatformUrl(platform: Platform): string | undefined {
+  switch (platform.type) {
+    case "buy-me-a-coffee": {
+      return `https://www.buymeacoffee.com/${platform.username}`;
+    }
+    case "github-sponsors": {
+      return `https://github.com/sponsors/${platform.username}`;
+    }
+    case "ko-fi": {
+      return `https://ko-fi.com/${platform.username}`;
+    }
+    case "open-collective": {
+      return `https://opencollective.com/${platform.slug}`;
+    }
+    case "patreon": {
+      return `https://www.patreon.com/${platform.username}`;
+    }
+    default: {
+      return undefined;
+    }
+  }
+}
+
 function PlatformCard({ platform }: { platform: Platform }) {
-  const meta = PLATFORM_META[platform.type];
-  const emoji = meta?.emoji ?? "\uD83D\uDCB0";
+  const emoji = PLATFORM_EMOJI[platform.type] ?? "\uD83D\uDCB0";
   const label = getPlatformLabel(platform);
+  const url = getPlatformUrl(platform);
 
   return (
     <div className={styles.card}>
@@ -116,16 +128,11 @@ function PlatformCard({ platform }: { platform: Platform }) {
           <a className={styles.link} href={platform.url} rel="noopener noreferrer" target="_blank">
             {platform.url}
           </a>
-        ) : (
-          <a
-            className={styles.link}
-            href={meta?.getUrl?.(platform as never) ?? "#"}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
+        ) : url ? (
+          <a className={styles.link} href={url} rel="noopener noreferrer" target="_blank">
             Visit {label}
           </a>
-        )}
+        ) : null}
       </div>
     </div>
   );

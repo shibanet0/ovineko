@@ -8,12 +8,3 @@ export interface PluginOptions {
 }
 
 export type SponsorConfig = v.InferOutput<typeof sponsorConfigSchema>;
-
-export type SponsorPlatformType =
-  | "buy-me-a-coffee"
-  | "crypto"
-  | "github-sponsors"
-  | "ko-fi"
-  | "link"
-  | "open-collective"
-  | "patreon";

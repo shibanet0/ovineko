@@ -107,10 +107,10 @@
 
 ### Task 9: Verify acceptance criteria
 
-- [ ] Проверить все экспорты пакета (`exports` в package.json покрывают реальные файлы в `dist/`)
-- [ ] Запустить `pnpm test` в `packages/docusaurus-plugin-sponsor` — все тесты зелёные
-- [ ] Запустить `cd website && pnpm build` — без ошибок
-- [ ] Проверить `pnpm datamitsu lint` в корне — без ошибок
+- [x] Проверить все экспорты пакета (`exports` в package.json покрывают реальные файлы в `dist/`)
+- [x] Запустить `pnpm test` в `packages/docusaurus-plugin-sponsor` — все тесты зелёные
+- [x] Запустить `cd website && pnpm build` — без ошибок
+- [x] Проверить `pnpm datamitsu lint` в корне — без ошибок (cspell false positive в .git file, не связан с плагином)
 
 ## Technical Details
 

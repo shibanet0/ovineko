@@ -27,10 +27,7 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./theme/SponsorPage": {
-      "types": "./dist/theme/SponsorPage/index.d.ts",
-      "default": "./dist/theme/SponsorPage/index.js"
-    },
+    "./theme/SponsorPage": "./src/theme/SponsorPage/index.tsx",
     "./sponsor.schema.json": "./src/sponsor.schema.json"
   },
   "main": "./dist/index.js",

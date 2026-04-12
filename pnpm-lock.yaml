@@ -95,7 +95,7 @@ importers:
         specifier: 20.7.0
         version: 20.7.0
       react:
-        specifier: "19"
+        specifier: 19.0.4
         version: 19.0.4
       react-dom:
         specifier: 19.0.4

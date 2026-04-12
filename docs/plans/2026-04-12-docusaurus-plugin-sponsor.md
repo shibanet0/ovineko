@@ -102,8 +102,8 @@
 
 ### Task 8: Создать `README.md`
 
-- [ ] Минимальный README: что за плагин (1 абзац), install (pnpm + npm + yarn), базовый пример конфига, ссылка на docs
-- [ ] Проверить что файл соответствует Documentation Policy из CLAUDE.md
+- [x] Минимальный README: что за плагин (1 абзац), install (pnpm + npm + yarn), базовый пример конфига, ссылка на docs
+- [x] Проверить что файл соответствует Documentation Policy из CLAUDE.md
 
 ### Task 9: Verify acceptance criteria
 

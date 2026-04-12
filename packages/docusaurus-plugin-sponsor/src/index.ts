@@ -42,7 +42,15 @@ export default function pluginSponsor(
     },
 
     async loadContent() {
-      const raw = await fs.readFile(configPath, "utf8");
+      let raw: string;
+      try {
+        raw = await fs.readFile(configPath, "utf8");
+      } catch (error) {
+        throw new Error(
+          `Could not read sponsor config at ${configPath}: ${error instanceof Error ? error.message : String(error)}`,
+          { cause: error },
+        );
+      }
       let json: unknown;
       try {
         json = JSON.parse(raw);

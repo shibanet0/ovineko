@@ -2,6 +2,7 @@ import { config } from "./.datamitsu/cspell.config.js";
 
 export default {
   ...config,
+  ignorePaths: [...config.ignorePaths, "**/*.tsbuildinfo", "**/sponsor.json"],
   words: [
     ...config.words,
     "postpack",
@@ -34,5 +35,20 @@ export default {
     "neko",
     "ovis",
     "opengraph",
+    "валидирует",
+    "рендерит",
+    "криптокошельков",
+    "криптоадреса",
+    "репо",
+    "arxmori",
+    "теست",
+    "Рендерить",
+    "крипто",
+    "коммита",
+    "boosty",
+    "tipeee",
+    "subscribestar",
+    "donorbox",
+    "nowpayments",
   ],
 };

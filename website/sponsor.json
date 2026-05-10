@@ -1,0 +1,20 @@
+{
+  "$schema": "../packages/docusaurus-plugin-sponsor/dist/sponsor.schema.json",
+  "version": "1",
+  "title": "Support Ovineko",
+  "description": "If this work saves you time, consider supporting it.",
+  "platforms": [
+    {
+      "type": "crypto",
+      "address": "bc1qy8x4273kjpcwcn283590t4ue2x0rfqhw4mzsv0",
+      "label": "Bitcoin",
+      "network": "Bitcoin"
+    },
+    {
+      "type": "crypto",
+      "address": "0xb7a60081AcA539c0db281fa0a8C98e741762ca93",
+      "label": "Ethereum",
+      "network": "Ethereum"
+    }
+  ]
+}
